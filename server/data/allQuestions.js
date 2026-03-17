@@ -1,0 +1,2963 @@
+/**
+ * ╔══════════════════════════════════════════════════════════╗
+ * ║           QUIZZ — MASTER QUESTIONS DATABASE              ║
+ * ║  All subjects · 25 questions each · Engineering + CS     ║
+ * ╚══════════════════════════════════════════════════════════╝
+ *
+ * SUBJECTS:
+ *  1. JavaScript        2. Python           3. Java
+ *  4. C / C++           5. React.js         6. Node.js & Express
+ *  7. MongoDB           8. DSA              9. DBMS
+ * 10. OS               11. COA             12. Computer Networks
+ * 13. Maths (Engg.)    14. REST API / Web  15. Full Stack Dev
+ */
+
+const allQuestions = {
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 1. JAVASCRIPT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  javascript: [
+    {
+      question: "What is the output of `typeof null` in JavaScript?",
+      options: [
+        { text: "null", isCorrect: false },
+        { text: "undefined", isCorrect: false },
+        { text: "object", isCorrect: true },
+        { text: "string", isCorrect: false },
+      ],
+      explanation: "typeof null === 'object' is a famous JS bug that has been kept for backward compatibility.",
+      timeLimit: 25,
+    },
+    {
+      question: "Which method removes the last element from an array and returns it?",
+      options: [
+        { text: "shift()", isCorrect: false },
+        { text: "pop()", isCorrect: true },
+        { text: "splice()", isCorrect: false },
+        { text: "slice()", isCorrect: false },
+      ],
+      explanation: "pop() removes and returns the last element. shift() removes the first element.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `===` check in JavaScript?",
+      options: [
+        { text: "Only value equality", isCorrect: false },
+        { text: "Only type equality", isCorrect: false },
+        { text: "Both value and type equality", isCorrect: true },
+        { text: "Reference equality", isCorrect: false },
+      ],
+      explanation: "=== is strict equality — checks both value AND type without type coercion.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a closure in JavaScript?",
+      options: [
+        { text: "A function that runs immediately", isCorrect: false },
+        { text: "A function that has access to its outer scope even after the outer function returns", isCorrect: true },
+        { text: "A sealed object", isCorrect: false },
+        { text: "An arrow function", isCorrect: false },
+      ],
+      explanation: "Closures allow functions to remember variables from their enclosing scope.",
+      timeLimit: 30,
+    },
+    {
+      question: "What does `Promise.all()` do?",
+      options: [
+        { text: "Runs promises one by one sequentially", isCorrect: false },
+        { text: "Returns the first resolved promise", isCorrect: false },
+        { text: "Runs all promises in parallel and resolves when all settle", isCorrect: true },
+        { text: "Cancels all pending promises", isCorrect: false },
+      ],
+      explanation: "Promise.all() resolves when ALL promises resolve, or rejects on first rejection.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `var`, `let`, and `const`?",
+      options: [
+        { text: "No difference, all are same", isCorrect: false },
+        { text: "var is function-scoped; let and const are block-scoped", isCorrect: true },
+        { text: "const cannot be used in functions", isCorrect: false },
+        { text: "let is global, const is local", isCorrect: false },
+      ],
+      explanation: "var is function/global-scoped and hoisted. let/const are block-scoped. const cannot be reassigned.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is event bubbling in JavaScript?",
+      options: [
+        { text: "An event fired on scroll", isCorrect: false },
+        { text: "When an event propagates from the target element up through its ancestors", isCorrect: true },
+        { text: "When events fire multiple times", isCorrect: false },
+        { text: "A Node.js event emitter pattern", isCorrect: false },
+      ],
+      explanation: "Event bubbling: event fires on target first, then bubbles up to parent elements.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does the `spread` operator (...) do?",
+      options: [
+        { text: "Deletes array elements", isCorrect: false },
+        { text: "Expands an iterable into individual elements", isCorrect: true },
+        { text: "Creates a deep copy always", isCorrect: false },
+        { text: "Merges two functions", isCorrect: false },
+      ],
+      explanation: "Spread operator expands iterables: [...arr1, ...arr2] merges arrays.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is `NaN` in JavaScript?",
+      options: [
+        { text: "A null value", isCorrect: false },
+        { text: "Not a Number — result of invalid numeric operations", isCorrect: true },
+        { text: "Negative infinity", isCorrect: false },
+        { text: "An undefined variable", isCorrect: false },
+      ],
+      explanation: "NaN (Not a Number) is returned when arithmetic operations fail, e.g., 0/0 or parseInt('abc').",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the purpose of `async/await`?",
+      options: [
+        { text: "To create synchronous code only", isCorrect: false },
+        { text: "To write asynchronous code that looks synchronous", isCorrect: true },
+        { text: "To speed up JavaScript execution", isCorrect: false },
+        { text: "To handle CSS animations", isCorrect: false },
+      ],
+      explanation: "async/await is syntactic sugar over Promises for cleaner async code.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `Array.prototype.map()` return?",
+      options: [
+        { text: "The original array modified", isCorrect: false },
+        { text: "A new array with transformed elements", isCorrect: true },
+        { text: "A boolean", isCorrect: false },
+        { text: "An object", isCorrect: false },
+      ],
+      explanation: "map() creates a NEW array by applying a function to each element.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is prototype in JavaScript?",
+      options: [
+        { text: "A CSS property", isCorrect: false },
+        { text: "An object from which other objects inherit properties", isCorrect: true },
+        { text: "A built-in method", isCorrect: false },
+        { text: "A type of variable", isCorrect: false },
+      ],
+      explanation: "Every JS object has a prototype — the basis of JS's prototype-based inheritance.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the output of `0 == false` in JavaScript?",
+      options: [
+        { text: "false", isCorrect: false },
+        { text: "true", isCorrect: true },
+        { text: "undefined", isCorrect: false },
+        { text: "TypeError", isCorrect: false },
+      ],
+      explanation: "Loose equality (==) coerces types. 0 and false both become 0, so they're equal.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a callback function?",
+      options: [
+        { text: "A function that calls itself", isCorrect: false },
+        { text: "A function passed as an argument to another function", isCorrect: true },
+        { text: "A recursive function", isCorrect: false },
+        { text: "A constructor function", isCorrect: false },
+      ],
+      explanation: "Callbacks are functions passed to other functions to be executed later.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `JSON.stringify()` do?",
+      options: [
+        { text: "Parses a JSON string into an object", isCorrect: false },
+        { text: "Converts a JavaScript object to a JSON string", isCorrect: true },
+        { text: "Validates a JSON string", isCorrect: false },
+        { text: "Minifies JavaScript code", isCorrect: false },
+      ],
+      explanation: "JSON.stringify() serializes a JS object → JSON string. JSON.parse() does the reverse.",
+      timeLimit: 20,
+    },
+    {
+      question: "Which keyword is used to create a class in JavaScript?",
+      options: [
+        { text: "object", isCorrect: false },
+        { text: "function", isCorrect: false },
+        { text: "class", isCorrect: true },
+        { text: "struct", isCorrect: false },
+      ],
+      explanation: "ES6 introduced the `class` keyword as syntactic sugar over prototype-based inheritance.",
+      timeLimit: 15,
+    },
+    {
+      question: "What is hoisting in JavaScript?",
+      options: [
+        { text: "Moving HTML elements up the page", isCorrect: false },
+        { text: "JS's behavior of moving declarations to the top of scope before execution", isCorrect: true },
+        { text: "Loading scripts asynchronously", isCorrect: false },
+        { text: "Optimizing for loops", isCorrect: false },
+      ],
+      explanation: "Variable and function declarations are hoisted (moved) to the top of their scope.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Temporal Dead Zone (TDZ)?",
+      options: [
+        { text: "A time delay in setTimeout", isCorrect: false },
+        { text: "The period between entering scope and variable declaration for let/const", isCorrect: true },
+        { text: "A garbage collection phase", isCorrect: false },
+        { text: "A zone where async code runs", isCorrect: false },
+      ],
+      explanation: "TDZ: let/const are hoisted but not initialized, accessing them throws ReferenceError.",
+      timeLimit: 30,
+    },
+    {
+      question: "What does `Array.prototype.reduce()` do?",
+      options: [
+        { text: "Removes duplicate array elements", isCorrect: false },
+        { text: "Reduces array length by one", isCorrect: false },
+        { text: "Accumulates array values into a single result", isCorrect: true },
+        { text: "Sorts the array in descending order", isCorrect: false },
+      ],
+      explanation: "reduce() applies a function to accumulate all elements into one value.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `null` and `undefined`?",
+      options: [
+        { text: "They are exactly the same", isCorrect: false },
+        { text: "null is an assigned empty value; undefined means a variable was declared but not assigned", isCorrect: true },
+        { text: "undefined is assigned, null is automatic", isCorrect: false },
+        { text: "Only null works with typeof", isCorrect: false },
+      ],
+      explanation: "undefined: variable declared but not assigned. null: intentional absence of value.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does `Object.keys()` return?",
+      options: [
+        { text: "An array of an object's values", isCorrect: false },
+        { text: "An array of an object's own enumerable property names", isCorrect: true },
+        { text: "A count of the object's keys", isCorrect: false },
+        { text: "A Map of key-value pairs", isCorrect: false },
+      ],
+      explanation: "Object.keys() returns an array of the object's own enumerable property keys.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the event loop in JavaScript?",
+      options: [
+        { text: "A DOM event listener", isCorrect: false },
+        { text: "A mechanism that handles async callbacks by monitoring the call stack and task queue", isCorrect: true },
+        { text: "A for loop for events", isCorrect: false },
+        { text: "A WebSocket connection loop", isCorrect: false },
+      ],
+      explanation: "The event loop picks tasks from the callback queue when the call stack is empty.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is destructuring in JavaScript?",
+      options: [
+        { text: "Breaking down an object into primitive types", isCorrect: false },
+        { text: "Unpacking values from arrays or properties from objects into variables", isCorrect: true },
+        { text: "Deleting object properties", isCorrect: false },
+        { text: "Converting objects to JSON", isCorrect: false },
+      ],
+      explanation: "Destructuring: const { a, b } = obj or const [x, y] = arr",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `use strict` do in JavaScript?",
+      options: [
+        { text: "Enables TypeScript checking", isCorrect: false },
+        { text: "Enforces stricter parsing and error handling, catching silent errors", isCorrect: true },
+        { text: "Restricts use of ES6 features", isCorrect: false },
+        { text: "Makes code run faster", isCorrect: false },
+      ],
+      explanation: "'use strict' prevents undeclared variables, silent errors, and other unsafe patterns.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a generator function in JavaScript?",
+      options: [
+        { text: "A function that generates random numbers", isCorrect: false },
+        { text: "A function that can pause and resume execution using yield", isCorrect: true },
+        { text: "A constructor that creates objects", isCorrect: false },
+        { text: "An async function", isCorrect: false },
+      ],
+      explanation: "Generator functions use function* syntax and yield to pause/resume execution.",
+      timeLimit: 30,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 2. PYTHON
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  python: [
+    {
+      question: "What is the output of `print(type([]))` in Python?",
+      options: [
+        { text: "<class 'tuple'>", isCorrect: false },
+        { text: "<class 'list'>", isCorrect: true },
+        { text: "<class 'array'>", isCorrect: false },
+        { text: "<class 'dict'>", isCorrect: false },
+      ],
+      explanation: "[] creates an empty list. type([]) returns <class 'list'>.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a list comprehension in Python?",
+      options: [
+        { text: "A way to document lists", isCorrect: false },
+        { text: "A concise way to create lists: [expr for item in iterable]", isCorrect: true },
+        { text: "A method to sort lists", isCorrect: false },
+        { text: "A type of linked list", isCorrect: false },
+      ],
+      explanation: "List comprehension: [x*2 for x in range(10)] is more Pythonic than a loop.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does the `*args` parameter do in Python?",
+      options: [
+        { text: "Multiplies all arguments", isCorrect: false },
+        { text: "Allows a function to accept any number of positional arguments", isCorrect: true },
+        { text: "Makes arguments optional", isCorrect: false },
+        { text: "Unpacks a dictionary", isCorrect: false },
+      ],
+      explanation: "*args collects extra positional arguments into a tuple.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a Python decorator?",
+      options: [
+        { text: "A way to style Python output", isCorrect: false },
+        { text: "A function that wraps another function to extend its behavior", isCorrect: true },
+        { text: "A class method type", isCorrect: false },
+        { text: "A comment syntax", isCorrect: false },
+      ],
+      explanation: "Decorators use @syntax to wrap functions, enabling code reuse like logging, timing etc.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between a list and a tuple in Python?",
+      options: [
+        { text: "Lists store strings, tuples store numbers", isCorrect: false },
+        { text: "Lists are mutable; tuples are immutable", isCorrect: true },
+        { text: "Tuples are faster to print", isCorrect: false },
+        { text: "There is no difference", isCorrect: false },
+      ],
+      explanation: "Lists [] are mutable (changeable). Tuples () are immutable (fixed after creation).",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `enumerate()` do in Python?",
+      options: [
+        { text: "Converts a list to a set", isCorrect: false },
+        { text: "Returns index-value pairs when iterating", isCorrect: true },
+        { text: "Counts the number of elements", isCorrect: false },
+        { text: "Sorts elements with their index", isCorrect: false },
+      ],
+      explanation: "enumerate() yields (index, value) pairs: for i, v in enumerate(list).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a lambda function in Python?",
+      options: [
+        { text: "A function that runs in background", isCorrect: false },
+        { text: "An anonymous single-expression function", isCorrect: true },
+        { text: "A recursive function", isCorrect: false },
+        { text: "A class method", isCorrect: false },
+      ],
+      explanation: "lambda x: x*2 is an anonymous function equivalent to def f(x): return x*2.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `**kwargs` do in Python?",
+      options: [
+        { text: "Raises to the power of kwargs", isCorrect: false },
+        { text: "Accepts any number of keyword arguments as a dictionary", isCorrect: true },
+        { text: "Creates keyword constants", isCorrect: false },
+        { text: "Imports keyword modules", isCorrect: false },
+      ],
+      explanation: "**kwargs collects extra keyword arguments into a dict: def f(**kwargs).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the GIL in Python?",
+      options: [
+        { text: "Global Import Library", isCorrect: false },
+        { text: "Global Interpreter Lock — limits one thread to execute Python bytecode at a time", isCorrect: true },
+        { text: "General Input Loop", isCorrect: false },
+        { text: "A type of garbage collector", isCorrect: false },
+      ],
+      explanation: "GIL prevents multiple threads from executing Python bytecode simultaneously.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is `__init__` in Python?",
+      options: [
+        { text: "A module import statement", isCorrect: false },
+        { text: "A constructor method called when a new object is created", isCorrect: true },
+        { text: "A destructor method", isCorrect: false },
+        { text: "A private variable", isCorrect: false },
+      ],
+      explanation: "__init__ is Python's constructor, automatically called when creating a class instance.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between `deepcopy` and `copy` in Python?",
+      options: [
+        { text: "deepcopy is faster", isCorrect: false },
+        { text: "deepcopy recursively copies all nested objects; copy makes a shallow copy", isCorrect: true },
+        { text: "copy works on dicts only", isCorrect: false },
+        { text: "They are identical", isCorrect: false },
+      ],
+      explanation: "Shallow copy: copies references. Deep copy: creates independent copies of all nested objects.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does `zip()` do in Python?",
+      options: [
+        { text: "Compresses files", isCorrect: false },
+        { text: "Combines multiple iterables element-wise into tuples", isCorrect: true },
+        { text: "Sorts two lists together", isCorrect: false },
+        { text: "Merges two dictionaries", isCorrect: false },
+      ],
+      explanation: "zip([1,2], ['a','b']) → [(1,'a'), (2,'b')]",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a Python generator?",
+      options: [
+        { text: "A function that generates random data", isCorrect: false },
+        { text: "A function using yield that returns an iterator for lazy evaluation", isCorrect: true },
+        { text: "A list creation tool", isCorrect: false },
+        { text: "A class that inherits from Generator", isCorrect: false },
+      ],
+      explanation: "Generators use yield to produce values lazily, saving memory for large datasets.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does `isinstance()` check?",
+      options: [
+        { text: "If two objects are identical", isCorrect: false },
+        { text: "If an object is an instance of a class or tuple of classes", isCorrect: true },
+        { text: "If a variable exists in scope", isCorrect: false },
+        { text: "If a class has a specific method", isCorrect: false },
+      ],
+      explanation: "isinstance(obj, ClassName) returns True if obj is an instance of ClassName.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is Python's `with` statement used for?",
+      options: [
+        { text: "To run code conditionally", isCorrect: false },
+        { text: "Context management — ensures proper resource acquisition and release", isCorrect: true },
+        { text: "To import modules", isCorrect: false },
+        { text: "To create loops", isCorrect: false },
+      ],
+      explanation: "with open('file') as f: ensures file is properly closed even if an error occurs.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `is` and `==` in Python?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "`is` checks identity (same object in memory); `==` checks value equality", isCorrect: true },
+        { text: "`==` is faster", isCorrect: false },
+        { text: "`is` only works with strings", isCorrect: false },
+      ],
+      explanation: "is compares memory addresses. == compares values. e.g., [1]===[1] is True, [1] is [1] is False.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does `map()` do in Python?",
+      options: [
+        { text: "Creates a dictionary", isCorrect: false },
+        { text: "Applies a function to every element of an iterable", isCorrect: true },
+        { text: "Maps keys to values", isCorrect: false },
+        { text: "Plots data on a map", isCorrect: false },
+      ],
+      explanation: "map(func, iterable) applies func to each element, returning a map object.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is PEP 8?",
+      options: [
+        { text: "Python version 8", isCorrect: false },
+        { text: "Python's style guide for writing readable code", isCorrect: true },
+        { text: "A Python error type", isCorrect: false },
+        { text: "A Python Enhancement Proposal for generators", isCorrect: false },
+      ],
+      explanation: "PEP 8 is Python's official style guide covering indentation, naming, spacing, etc.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a Python dictionary comprehension?",
+      options: [
+        { text: "A way to document dictionaries", isCorrect: false },
+        { text: "{k: v for k, v in iterable} — creates dicts concisely", isCorrect: true },
+        { text: "A method to merge dictionaries", isCorrect: false },
+        { text: "A sorted dictionary", isCorrect: false },
+      ],
+      explanation: "Dict comprehension: {k: v for k, v in pairs} is a concise dict creation syntax.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the purpose of `__str__` and `__repr__` in Python?",
+      options: [
+        { text: "Both are identical", isCorrect: false },
+        { text: "__str__ is for end-users (readable); __repr__ is for developers (unambiguous)", isCorrect: true },
+        { text: "__repr__ is for printing only", isCorrect: false },
+        { text: "They handle string imports", isCorrect: false },
+      ],
+      explanation: "__str__: human-readable. __repr__: machine-readable, shows how to recreate the object.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does `filter()` do in Python?",
+      options: [
+        { text: "Removes None values from a list", isCorrect: false },
+        { text: "Returns an iterator of elements for which the function returns True", isCorrect: true },
+        { text: "Filters duplicate values", isCorrect: false },
+        { text: "Sorts elements by a condition", isCorrect: false },
+      ],
+      explanation: "filter(func, iterable) keeps only elements where func(element) is True.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is multiple inheritance in Python?",
+      options: [
+        { text: "Inheriting from multiple instances", isCorrect: false },
+        { text: "A class inheriting from more than one parent class", isCorrect: true },
+        { text: "Inheriting the same class multiple times", isCorrect: false },
+        { text: "Multiple levels of single inheritance", isCorrect: false },
+      ],
+      explanation: "class C(A, B): — Python uses MRO (C3 linearization) to resolve method conflicts.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the `@property` decorator in Python?",
+      options: [
+        { text: "Marks a method as static", isCorrect: false },
+        { text: "Allows a method to be accessed like an attribute", isCorrect: true },
+        { text: "Creates class-level variables", isCorrect: false },
+        { text: "Prevents method overriding", isCorrect: false },
+      ],
+      explanation: "@property lets you access a method like obj.name instead of obj.name().",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `append()` and `extend()` in Python?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "append() adds one element; extend() adds all elements from an iterable", isCorrect: true },
+        { text: "extend() creates a new list", isCorrect: false },
+        { text: "append() only works with numbers", isCorrect: false },
+      ],
+      explanation: "[1,2].append([3,4]) → [1,2,[3,4]]. [1,2].extend([3,4]) → [1,2,3,4].",
+      timeLimit: 20,
+    },
+    {
+      question: "What is Python's `__slots__`?",
+      options: [
+        { text: "A reserved memory block", isCorrect: false },
+        { text: "Limits the attributes a class can have, saving memory", isCorrect: true },
+        { text: "A time slot for thread execution", isCorrect: false },
+        { text: "A decorator for slot machines", isCorrect: false },
+      ],
+      explanation: "__slots__ = ['x', 'y'] prevents __dict__ creation, saving memory for many instances.",
+      timeLimit: 30,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 3. JAVA
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  java: [
+    {
+      question: "What is the main principle of OOP that Java is built upon?",
+      options: [
+        { text: "Functional programming", isCorrect: false },
+        { text: "Encapsulation, Inheritance, Polymorphism, Abstraction", isCorrect: true },
+        { text: "Procedural programming", isCorrect: false },
+        { text: "Logic programming", isCorrect: false },
+      ],
+      explanation: "Java's four OOP pillars: Encapsulation, Inheritance, Polymorphism, Abstraction.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does JVM stand for?",
+      options: [
+        { text: "Java Variable Manager", isCorrect: false },
+        { text: "Java Virtual Machine", isCorrect: true },
+        { text: "Java Version Module", isCorrect: false },
+        { text: "Java Visual Model", isCorrect: false },
+      ],
+      explanation: "JVM interprets Java bytecode, making Java platform-independent (Write Once, Run Anywhere).",
+      timeLimit: 15,
+    },
+    {
+      question: "What is the difference between `==` and `.equals()` in Java?",
+      options: [
+        { text: "They are the same for all types", isCorrect: false },
+        { text: "== compares references; .equals() compares content/values", isCorrect: true },
+        { text: ".equals() only works on primitives", isCorrect: false },
+        { text: "== compares values always", isCorrect: false },
+      ],
+      explanation: "== checks if two references point to the same object. .equals() checks value equality.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a Java interface?",
+      options: [
+        { text: "A class with only static methods", isCorrect: false },
+        { text: "A contract defining abstract methods that a class must implement", isCorrect: true },
+        { text: "A type of constructor", isCorrect: false },
+        { text: "A GUI component", isCorrect: false },
+      ],
+      explanation: "Interface defines a contract. A class implementing it must provide all its methods.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is method overloading in Java?",
+      options: [
+        { text: "Overriding parent class methods", isCorrect: false },
+        { text: "Multiple methods with same name but different parameters in same class", isCorrect: true },
+        { text: "Using too many methods", isCorrect: false },
+        { text: "Adding extra logic to a method", isCorrect: false },
+      ],
+      explanation: "Overloading: same method name, different parameter list (type/number) — compile-time polymorphism.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the `final` keyword in Java?",
+      options: [
+        { text: "Marks the last method in a class", isCorrect: false },
+        { text: "Prevents modification — final var=constant, final method=no override, final class=no extend", isCorrect: true },
+        { text: "Marks a method as private", isCorrect: false },
+        { text: "Defines the entry point", isCorrect: false },
+      ],
+      explanation: "final variable: constant. final method: cannot be overridden. final class: cannot be subclassed.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `ArrayList` and `LinkedList` in Java?",
+      options: [
+        { text: "They are identical", isCorrect: false },
+        { text: "ArrayList uses dynamic array (fast access); LinkedList uses doubly-linked nodes (fast insert/delete)", isCorrect: true },
+        { text: "LinkedList uses arrays", isCorrect: false },
+        { text: "ArrayList only stores strings", isCorrect: false },
+      ],
+      explanation: "ArrayList: O(1) access, O(n) insert. LinkedList: O(n) access, O(1) insert at ends.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is garbage collection in Java?",
+      options: [
+        { text: "Manual memory management", isCorrect: false },
+        { text: "Automatic memory reclamation of unreachable objects by JVM", isCorrect: true },
+        { text: "Deleting unused variables manually", isCorrect: false },
+        { text: "Clearing the stack", isCorrect: false },
+      ],
+      explanation: "JVM's GC automatically frees heap memory of objects with no live references.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is an abstract class in Java?",
+      options: [
+        { text: "A class with no methods", isCorrect: false },
+        { text: "A class that cannot be instantiated and may have abstract methods", isCorrect: true },
+        { text: "A final class", isCorrect: false },
+        { text: "A class with only static members", isCorrect: false },
+      ],
+      explanation: "Abstract classes can have both abstract and concrete methods; cannot be instantiated directly.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does the `static` keyword mean in Java?",
+      options: [
+        { text: "The variable cannot change", isCorrect: false },
+        { text: "Belongs to the class, not instances — shared among all objects", isCorrect: true },
+        { text: "The method runs at startup", isCorrect: false },
+        { text: "Creates a singleton", isCorrect: false },
+      ],
+      explanation: "static members belong to the class itself, not any particular object instance.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is exception handling in Java?",
+      options: [
+        { text: "Logging runtime errors", isCorrect: false },
+        { text: "Mechanism to handle runtime errors using try-catch-finally blocks", isCorrect: true },
+        { text: "Preventing compilation errors", isCorrect: false },
+        { text: "Catching syntax errors", isCorrect: false },
+      ],
+      explanation: "try-catch-finally: try runs code, catch handles exceptions, finally always executes.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between `throw` and `throws` in Java?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "throw explicitly throws an exception; throws declares exceptions a method may throw", isCorrect: true },
+        { text: "throws is used inside catch blocks", isCorrect: false },
+        { text: "throw is a keyword; throws is a class", isCorrect: false },
+      ],
+      explanation: "throw: actually throws an exception. throws: declares in method signature what it might throw.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Java Collections Framework?",
+      options: [
+        { text: "A GUI toolkit", isCorrect: false },
+        { text: "A unified architecture for storing and manipulating groups of objects", isCorrect: true },
+        { text: "A database connection framework", isCorrect: false },
+        { text: "A unit testing framework", isCorrect: false },
+      ],
+      explanation: "JCF includes List, Set, Map, Queue interfaces and their implementations like ArrayList, HashMap.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is autoboxing in Java?",
+      options: [
+        { text: "Automatic resizing of arrays", isCorrect: false },
+        { text: "Automatic conversion between primitive types and their wrapper classes", isCorrect: true },
+        { text: "Auto-importing classes", isCorrect: false },
+        { text: "Boxing up exceptions", isCorrect: false },
+      ],
+      explanation: "Autoboxing: int → Integer automatically. Unboxing: Integer → int automatically.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a Java Stream (Java 8+)?",
+      options: [
+        { text: "A file input/output stream", isCorrect: false },
+        { text: "A sequence of elements supporting aggregate operations like filter, map, reduce", isCorrect: true },
+        { text: "A network communication channel", isCorrect: false },
+        { text: "A database connection", isCorrect: false },
+      ],
+      explanation: "Java Streams allow functional-style operations on collections: filter(), map(), collect().",
+      timeLimit: 25,
+    },
+    {
+      question: "What is `HashMap` in Java?",
+      options: [
+        { text: "An ordered map implementation", isCorrect: false },
+        { text: "A hash table-based implementation of the Map interface — O(1) average get/put", isCorrect: true },
+        { text: "A list of hashmaps", isCorrect: false },
+        { text: "A thread-safe map", isCorrect: false },
+      ],
+      explanation: "HashMap uses hashing for O(1) average case lookup. Does not guarantee insertion order.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is method overriding in Java?",
+      options: [
+        { text: "Same method name with different parameters", isCorrect: false },
+        { text: "Subclass providing specific implementation of a parent class method", isCorrect: true },
+        { text: "Making a method private", isCorrect: false },
+        { text: "Calling a method multiple times", isCorrect: false },
+      ],
+      explanation: "Overriding: subclass redefines parent method with same signature — runtime polymorphism.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the `super` keyword in Java?",
+      options: [
+        { text: "Marks the highest priority thread", isCorrect: false },
+        { text: "Refers to the parent class — used to call parent constructor or methods", isCorrect: true },
+        { text: "A reserved word for future use", isCorrect: false },
+        { text: "The topmost class in Java", isCorrect: false },
+      ],
+      explanation: "super() calls parent constructor. super.method() calls parent method.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a lambda expression in Java 8?",
+      options: [
+        { text: "A new loop type", isCorrect: false },
+        { text: "An anonymous function: (params) -> expression or block", isCorrect: true },
+        { text: "A type of interface", isCorrect: false },
+        { text: "A class without a name", isCorrect: false },
+      ],
+      explanation: "Lambda: (x, y) -> x + y. Enables functional programming and works with functional interfaces.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between checked and unchecked exceptions?",
+      options: [
+        { text: "No difference", isCorrect: false },
+        { text: "Checked exceptions must be handled at compile time; unchecked exceptions are runtime", isCorrect: true },
+        { text: "Unchecked exceptions must be declared in method signature", isCorrect: false },
+        { text: "Checked exceptions cannot be caught", isCorrect: false },
+      ],
+      explanation: "Checked: IOException (must handle). Unchecked: NullPointerException (runtime, optional to handle).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is multithreading in Java?",
+      options: [
+        { text: "Multiple programs running", isCorrect: false },
+        { text: "Concurrent execution of multiple threads within a single program", isCorrect: true },
+        { text: "Multiple CPUs working", isCorrect: false },
+        { text: "Multiple JVMs running", isCorrect: false },
+      ],
+      explanation: "Multithreading allows concurrent task execution. Java uses Thread class or Runnable interface.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is `synchronized` keyword in Java?",
+      options: [
+        { text: "Makes code run faster", isCorrect: false },
+        { text: "Ensures only one thread can access a block/method at a time", isCorrect: true },
+        { text: "Syncs two threads to run together", isCorrect: false },
+        { text: "Creates a new thread", isCorrect: false },
+      ],
+      explanation: "synchronized prevents race conditions by allowing only one thread at a time in the block.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is an enum in Java?",
+      options: [
+        { text: "A type of exception", isCorrect: false },
+        { text: "A special class representing a group of named constants", isCorrect: true },
+        { text: "An enumerated array", isCorrect: false },
+        { text: "A generic type", isCorrect: false },
+      ],
+      explanation: "enum Direction { NORTH, SOUTH, EAST, WEST } — type-safe named constants.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is generics in Java?",
+      options: [
+        { text: "Generic error handling", isCorrect: false },
+        { text: "Allows classes/methods to operate on typed parameters for type safety", isCorrect: true },
+        { text: "A way to create anonymous classes", isCorrect: false },
+        { text: "Default method values", isCorrect: false },
+      ],
+      explanation: "Generics: List<String> ensures type safety at compile time. Eliminates casting.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the `transient` keyword in Java?",
+      options: [
+        { text: "Marks a variable as temporary in a thread", isCorrect: false },
+        { text: "Excludes a field from serialization", isCorrect: true },
+        { text: "Creates a short-lived object", isCorrect: false },
+        { text: "Marks a variable as volatile", isCorrect: false },
+      ],
+      explanation: "transient: field is not serialized when the object is written to a stream.",
+      timeLimit: 30,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 4. C / C++
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  cpp: [
+    {
+      question: "What is a pointer in C?",
+      options: [
+        { text: "A variable that stores a string", isCorrect: false },
+        { text: "A variable that stores the memory address of another variable", isCorrect: true },
+        { text: "A reference to a function", isCorrect: false },
+        { text: "A type of array", isCorrect: false },
+      ],
+      explanation: "int *p = &x; — p stores the address of x. *p dereferences to get x's value.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between `malloc` and `calloc` in C?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "malloc allocates without initialization; calloc allocates and zero-initializes", isCorrect: true },
+        { text: "calloc allocates on stack", isCorrect: false },
+        { text: "malloc is faster and calloc initializes to 1", isCorrect: false },
+      ],
+      explanation: "malloc(size): uninitialized memory. calloc(n, size): n elements, zero-initialized.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a dangling pointer?",
+      options: [
+        { text: "A pointer pointing to a NULL address", isCorrect: false },
+        { text: "A pointer that points to memory that has been freed or gone out of scope", isCorrect: true },
+        { text: "An uninitialized pointer", isCorrect: false },
+        { text: "A pointer to a pointer", isCorrect: false },
+      ],
+      explanation: "Dangling pointer: points to freed memory. Accessing it is undefined behavior.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between pass-by-value and pass-by-reference in C++?",
+      options: [
+        { text: "No practical difference", isCorrect: false },
+        { text: "Pass-by-value copies the argument; pass-by-reference passes the original variable", isCorrect: true },
+        { text: "Pass-by-reference is slower", isCorrect: false },
+        { text: "Pass-by-value uses pointers", isCorrect: false },
+      ],
+      explanation: "Pass-by-value: function gets a copy. Pass-by-reference (& or *): modifies original.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a constructor in C++?",
+      options: [
+        { text: "A function to destroy objects", isCorrect: false },
+        { text: "A special member function called automatically when an object is created", isCorrect: true },
+        { text: "A static function", isCorrect: false },
+        { text: "A virtual function", isCorrect: false },
+      ],
+      explanation: "Constructor: same name as class, no return type, called on object creation.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is virtual function in C++?",
+      options: [
+        { text: "A function declared but not defined", isCorrect: false },
+        { text: "A function that enables runtime polymorphism through dynamic dispatch", isCorrect: true },
+        { text: "A function only in virtual classes", isCorrect: false },
+        { text: "An inline function", isCorrect: false },
+      ],
+      explanation: "virtual keyword enables runtime polymorphism: the correct derived class function is called via a base pointer.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is operator overloading in C++?",
+      options: [
+        { text: "Using too many operators", isCorrect: false },
+        { text: "Defining custom behavior for operators when used with user-defined types", isCorrect: true },
+        { text: "Overloading function calls", isCorrect: false },
+        { text: "Overriding comparison operators only", isCorrect: false },
+      ],
+      explanation: "Operator overloading: e.g., defining + for Complex numbers so c1 + c2 works naturally.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the `const` keyword in C++?",
+      options: [
+        { text: "Creates a constant function", isCorrect: false },
+        { text: "Declares that a value or method cannot be modified", isCorrect: true },
+        { text: "A compile-time macro", isCorrect: false },
+        { text: "Marks a class as immutable", isCorrect: false },
+      ],
+      explanation: "const int x = 5: x cannot change. const member function: cannot modify object state.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is RAII in C++?",
+      options: [
+        { text: "A type of inheritance", isCorrect: false },
+        { text: "Resource Acquisition Is Initialization — resources acquired in constructor, released in destructor", isCorrect: true },
+        { text: "Random Access Iterator Implementation", isCorrect: false },
+        { text: "A garbage collection strategy", isCorrect: false },
+      ],
+      explanation: "RAII: resources (memory, files) are tied to object lifetime. Destructor ensures cleanup.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is the STL in C++?",
+      options: [
+        { text: "Standard Testing Library", isCorrect: false },
+        { text: "Standard Template Library — containers, algorithms, and iterators", isCorrect: true },
+        { text: "Static Type Library", isCorrect: false },
+        { text: "String Template Library", isCorrect: false },
+      ],
+      explanation: "STL: vector, list, map, set, algorithm (sort, find), iterators — reusable template components.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a template in C++?",
+      options: [
+        { text: "A design pattern", isCorrect: false },
+        { text: "A mechanism for generic programming — write code for any data type", isCorrect: true },
+        { text: "A type of class", isCorrect: false },
+        { text: "A file format for C++ code", isCorrect: false },
+      ],
+      explanation: "template<typename T> allows writing functions/classes that work with any type.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between struct and class in C++?",
+      options: [
+        { text: "struct cannot have methods", isCorrect: false },
+        { text: "Default access in struct is public; in class is private", isCorrect: true },
+        { text: "class is faster", isCorrect: false },
+        { text: "struct cannot inherit", isCorrect: false },
+      ],
+      explanation: "struct: members are public by default. class: private by default. Otherwise identical in C++.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a destructor in C++?",
+      options: [
+        { text: "Destroys the entire program", isCorrect: false },
+        { text: "A special function called when an object goes out of scope to free resources", isCorrect: true },
+        { text: "Deletes a pointer", isCorrect: false },
+        { text: "A static destructor", isCorrect: false },
+      ],
+      explanation: "~ClassName() — destructor called automatically when object is destroyed. Used to free memory.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a memory leak in C/C++?",
+      options: [
+        { text: "When RAM physically leaks", isCorrect: false },
+        { text: "When dynamically allocated memory is never freed", isCorrect: true },
+        { text: "When a pointer overflows", isCorrect: false },
+        { text: "Stack overflow", isCorrect: false },
+      ],
+      explanation: "Memory leak: malloc/new without free/delete. Causes program memory to grow over time.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is function overloading in C++?",
+      options: [
+        { text: "Calling a function multiple times", isCorrect: false },
+        { text: "Multiple functions with the same name but different parameter lists", isCorrect: true },
+        { text: "Overriding a base class function", isCorrect: false },
+        { text: "A recursive function", isCorrect: false },
+      ],
+      explanation: "Function overloading: compile-time polymorphism — same name, different signatures.",
+      timeLimit: 20,
+    },
+    {
+      question: "What does `inline` function do in C++?",
+      options: [
+        { text: "Makes a function run in a separate thread", isCorrect: false },
+        { text: "Suggests to compiler to replace function call with function body for performance", isCorrect: true },
+        { text: "Declares a function inside another", isCorrect: false },
+        { text: "Prevents function overriding", isCorrect: false },
+      ],
+      explanation: "inline reduces function call overhead by expanding the code at the call site.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is multiple inheritance in C++ and its problem?",
+      options: [
+        { text: "C++ doesn't support multiple inheritance", isCorrect: false },
+        { text: "A class inheriting from multiple classes; diamond problem can cause ambiguity", isCorrect: true },
+        { text: "Inheriting more than 3 classes", isCorrect: false },
+        { text: "No problems with multiple inheritance", isCorrect: false },
+      ],
+      explanation: "Diamond problem: class D inherits B and C, both inherit A. Solved with virtual inheritance.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is `new` operator in C++?",
+      options: [
+        { text: "Declares a new variable on stack", isCorrect: false },
+        { text: "Dynamically allocates memory on heap and returns pointer", isCorrect: true },
+        { text: "Creates a new class", isCorrect: false },
+        { text: "Imports a new library", isCorrect: false },
+      ],
+      explanation: "int* p = new int(5); allocates on heap. Use delete p; to free.",
+      timeLimit: 20,
+    },
+    {
+      question: "What are smart pointers in C++11?",
+      options: [
+        { text: "Faster raw pointers", isCorrect: false },
+        { text: "Objects that manage heap memory automatically: unique_ptr, shared_ptr, weak_ptr", isCorrect: true },
+        { text: "Pointers with bounds checking", isCorrect: false },
+        { text: "Compiler-generated pointers", isCorrect: false },
+      ],
+      explanation: "Smart pointers: unique_ptr (sole ownership), shared_ptr (reference counting), weak_ptr (non-owning).",
+      timeLimit: 30,
+    },
+    {
+      question: "What is `sizeof` operator in C?",
+      options: [
+        { text: "Returns number of elements in an array", isCorrect: false },
+        { text: "Returns the size in bytes of a type or variable at compile time", isCorrect: true },
+        { text: "Returns the length of a string", isCorrect: false },
+        { text: "Returns memory address", isCorrect: false },
+      ],
+      explanation: "sizeof(int) typically returns 4. Evaluated at compile time, not runtime.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a null pointer in C/C++?",
+      options: [
+        { text: "A pointer to address 0, representing 'no object'", isCorrect: true },
+        { text: "A pointer to a null character", isCorrect: false },
+        { text: "An uninitialized pointer", isCorrect: false },
+        { text: "A pointer to freed memory", isCorrect: false },
+      ],
+      explanation: "NULL (C) or nullptr (C++): pointer value meaning 'points to nothing'. Dereferencing it is undefined.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between stack and heap memory?",
+      options: [
+        { text: "Stack is larger than heap", isCorrect: false },
+        { text: "Stack is LIFO, auto-managed; heap is dynamic, manually managed", isCorrect: true },
+        { text: "Heap is faster than stack", isCorrect: false },
+        { text: "They are the same memory region", isCorrect: false },
+      ],
+      explanation: "Stack: local variables, auto-freed. Heap: dynamic allocation (malloc/new), manual free.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a pure virtual function in C++?",
+      options: [
+        { text: "A virtual function with an implementation", isCorrect: false },
+        { text: "A virtual function with = 0 that makes the class abstract", isCorrect: true },
+        { text: "A static virtual function", isCorrect: false },
+        { text: "A virtual function in a template", isCorrect: false },
+      ],
+      explanation: "virtual void draw() = 0; — pure virtual. Makes class abstract; subclasses must implement it.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a reference variable in C++?",
+      options: [
+        { text: "A pointer to a pointer", isCorrect: false },
+        { text: "An alias for an existing variable", isCorrect: true },
+        { text: "A const variable", isCorrect: false },
+        { text: "A reference-counted pointer", isCorrect: false },
+      ],
+      explanation: "int& ref = x; — ref is an alias for x. Changes to ref change x directly.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the `#define` preprocessor directive in C?",
+      options: [
+        { text: "Defines a variable", isCorrect: false },
+        { text: "Creates a macro — textual substitution before compilation", isCorrect: true },
+        { text: "Imports a header file", isCorrect: false },
+        { text: "Defines a function prototype", isCorrect: false },
+      ],
+      explanation: "#define PI 3.14159 — PI is replaced by 3.14159 everywhere before compilation.",
+      timeLimit: 20,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 5. DSA — Data Structures & Algorithms
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  dsa: [
+    {
+      question: "What is the time complexity of binary search?",
+      options: [
+        { text: "O(n)", isCorrect: false },
+        { text: "O(log n)", isCorrect: true },
+        { text: "O(n²)", isCorrect: false },
+        { text: "O(1)", isCorrect: false },
+      ],
+      explanation: "Binary search halves the search space each step → O(log n) time complexity.",
+      timeLimit: 20,
+    },
+    {
+      question: "What data structure uses LIFO (Last In, First Out)?",
+      options: [
+        { text: "Queue", isCorrect: false },
+        { text: "Stack", isCorrect: true },
+        { text: "Heap", isCorrect: false },
+        { text: "Linked List", isCorrect: false },
+      ],
+      explanation: "Stack: Last In First Out. Operations: push (insert), pop (remove top), peek.",
+      timeLimit: 15,
+    },
+    {
+      question: "What is the time complexity of inserting at the beginning of a singly linked list?",
+      options: [
+        { text: "O(n)", isCorrect: false },
+        { text: "O(log n)", isCorrect: false },
+        { text: "O(1)", isCorrect: true },
+        { text: "O(n log n)", isCorrect: false },
+      ],
+      explanation: "Inserting at head: just update the head pointer → O(1).",
+      timeLimit: 20,
+    },
+    {
+      question: "Which sorting algorithm has the best average-case time complexity?",
+      options: [
+        { text: "Bubble Sort O(n²)", isCorrect: false },
+        { text: "Merge Sort / Quick Sort O(n log n)", isCorrect: true },
+        { text: "Insertion Sort O(n²)", isCorrect: false },
+        { text: "Selection Sort O(n²)", isCorrect: false },
+      ],
+      explanation: "Merge Sort: O(n log n) always. Quick Sort: O(n log n) average, O(n²) worst case.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a hash collision?",
+      options: [
+        { text: "When two keys map to the same hash table index", isCorrect: true },
+        { text: "When a hash function fails", isCorrect: false },
+        { text: "When a hash table is full", isCorrect: false },
+        { text: "When a key doesn't exist", isCorrect: false },
+      ],
+      explanation: "Collision: two different keys produce same hash. Resolved by chaining or open addressing.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a Binary Search Tree (BST)?",
+      options: [
+        { text: "A tree where each node has exactly 2 children", isCorrect: false },
+        { text: "A tree where left child < parent < right child for all nodes", isCorrect: true },
+        { text: "A tree used only for searching strings", isCorrect: false },
+        { text: "A balanced binary tree", isCorrect: false },
+      ],
+      explanation: "BST property: left subtree values < node < right subtree values. Search: O(h) where h is height.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between BFS and DFS?",
+      options: [
+        { text: "BFS uses a stack; DFS uses a queue", isCorrect: false },
+        { text: "BFS explores level by level (queue); DFS explores depth-first (stack/recursion)", isCorrect: true },
+        { text: "BFS works only on trees; DFS on graphs", isCorrect: false },
+        { text: "They are identical in complexity", isCorrect: false },
+      ],
+      explanation: "BFS: queue, level-order, shortest path in unweighted graph. DFS: stack, explores deep first.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is dynamic programming?",
+      options: [
+        { text: "A programming language paradigm", isCorrect: false },
+        { text: "Optimization technique breaking problems into overlapping subproblems, storing results (memoization)", isCorrect: true },
+        { text: "Dynamic memory allocation strategy", isCorrect: false },
+        { text: "A graph algorithm", isCorrect: false },
+      ],
+      explanation: "DP: solves subproblems once and stores results. Examples: Fibonacci, Knapsack, LCS.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is the time complexity of merge sort?",
+      options: [
+        { text: "O(n²)", isCorrect: false },
+        { text: "O(n log n)", isCorrect: true },
+        { text: "O(n)", isCorrect: false },
+        { text: "O(log n)", isCorrect: false },
+      ],
+      explanation: "Merge sort: divides in O(log n) levels, merges in O(n) per level → O(n log n) total.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a min-heap?",
+      options: [
+        { text: "A tree where parent > children", isCorrect: false },
+        { text: "A complete binary tree where each parent ≤ its children (root is minimum)", isCorrect: true },
+        { text: "A sorted array", isCorrect: false },
+        { text: "A binary search tree", isCorrect: false },
+      ],
+      explanation: "Min-heap: root is always the smallest. Used in priority queues and Dijkstra's algorithm.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the space complexity of recursive DFS on a graph with V vertices?",
+      options: [
+        { text: "O(1)", isCorrect: false },
+        { text: "O(V) — due to recursion stack depth", isCorrect: true },
+        { text: "O(V²)", isCorrect: false },
+        { text: "O(E)", isCorrect: false },
+      ],
+      explanation: "DFS recursion stack can go V levels deep in worst case → O(V) space.",
+      timeLimit: 25,
+    },
+    {
+      question: "What problem does Dijkstra's algorithm solve?",
+      options: [
+        { text: "Minimum spanning tree", isCorrect: false },
+        { text: "Single-source shortest path in weighted graphs with non-negative edges", isCorrect: true },
+        { text: "Topological sorting", isCorrect: false },
+        { text: "Cycle detection", isCorrect: false },
+      ],
+      explanation: "Dijkstra: finds shortest paths from source to all vertices. Doesn't work with negative weights.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is amortized time complexity?",
+      options: [
+        { text: "Average case complexity", isCorrect: false },
+        { text: "Average time per operation over a sequence of operations", isCorrect: true },
+        { text: "Worst case complexity", isCorrect: false },
+        { text: "Space-time tradeoff", isCorrect: false },
+      ],
+      explanation: "Amortized: e.g., ArrayList append is O(1) amortized even though resizing is O(n) occasionally.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is a trie data structure?",
+      options: [
+        { text: "A three-node tree", isCorrect: false },
+        { text: "A tree-like data structure for storing strings where each node represents a character", isCorrect: true },
+        { text: "A type of hash table", isCorrect: false },
+        { text: "A balanced BST variant", isCorrect: false },
+      ],
+      explanation: "Trie: efficient for prefix search, autocomplete. O(L) operations where L is string length.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is topological sort?",
+      options: [
+        { text: "Sorting elements by value", isCorrect: false },
+        { text: "Linear ordering of vertices in a DAG such that for every edge u→v, u comes before v", isCorrect: true },
+        { text: "Sorting a tree by levels", isCorrect: false },
+        { text: "Sorting graph vertices by degree", isCorrect: false },
+      ],
+      explanation: "Topological sort only works on DAGs. Used for task scheduling, build dependencies.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is the time complexity of accessing an element in a hash table (average)?",
+      options: [
+        { text: "O(n)", isCorrect: false },
+        { text: "O(log n)", isCorrect: false },
+        { text: "O(1)", isCorrect: true },
+        { text: "O(n log n)", isCorrect: false },
+      ],
+      explanation: "Hash table average O(1) for get/put due to direct indexing via hash function.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a greedy algorithm?",
+      options: [
+        { text: "An algorithm that uses maximum memory", isCorrect: false },
+        { text: "Makes locally optimal choices at each step hoping to find the global optimum", isCorrect: true },
+        { text: "An exhaustive search algorithm", isCorrect: false },
+        { text: "An algorithm for dynamic programming", isCorrect: false },
+      ],
+      explanation: "Greedy: optimal at each step. Examples: Kruskal's, Prim's MST, Huffman coding.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a circular queue?",
+      options: [
+        { text: "A queue where front and rear are connected forming a ring buffer", isCorrect: true },
+        { text: "A queue with circular references", isCorrect: false },
+        { text: "A doubly ended queue", isCorrect: false },
+        { text: "A priority queue", isCorrect: false },
+      ],
+      explanation: "Circular queue: rear wraps around to front when it reaches the end — efficient array-based queue.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is Floyd-Warshall algorithm used for?",
+      options: [
+        { text: "Minimum spanning tree", isCorrect: false },
+        { text: "All-pairs shortest paths in a weighted graph", isCorrect: true },
+        { text: "Cycle detection only", isCorrect: false },
+        { text: "Topological sorting", isCorrect: false },
+      ],
+      explanation: "Floyd-Warshall: O(V³) DP algorithm finding shortest paths between all pairs of vertices.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between array and linked list?",
+      options: [
+        { text: "Arrays are slower", isCorrect: false },
+        { text: "Arrays have O(1) access; linked lists have O(n) access but O(1) insert at head", isCorrect: true },
+        { text: "Linked lists use less memory always", isCorrect: false },
+        { text: "Arrays can only store numbers", isCorrect: false },
+      ],
+      explanation: "Array: contiguous memory, O(1) index access, O(n) insert. List: O(n) access, O(1) insert/delete at known node.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a segment tree?",
+      options: [
+        { text: "A tree with segments as nodes", isCorrect: false },
+        { text: "A tree for efficient range queries and updates on arrays", isCorrect: true },
+        { text: "A type of B-tree", isCorrect: false },
+        { text: "A balanced BST", isCorrect: false },
+      ],
+      explanation: "Segment tree: O(log n) range sum/min/max queries and point updates on arrays.",
+      timeLimit: 30,
+    },
+    {
+      question: "What does Big O notation represent?",
+      options: [
+        { text: "Exact runtime of an algorithm", isCorrect: false },
+        { text: "Upper bound of growth rate of algorithm's time/space complexity", isCorrect: true },
+        { text: "Average case runtime", isCorrect: false },
+        { text: "Memory usage only", isCorrect: false },
+      ],
+      explanation: "Big O: worst-case upper bound. O(n²) means runtime grows at most quadratically with input size.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is Quick Sort's worst-case time complexity?",
+      options: [
+        { text: "O(n log n)", isCorrect: false },
+        { text: "O(n²) — when pivot is always smallest/largest element", isCorrect: true },
+        { text: "O(n)", isCorrect: false },
+        { text: "O(log n)", isCorrect: false },
+      ],
+      explanation: "Quick Sort worst case O(n²) with bad pivot (sorted array + first/last pivot). Average: O(n log n).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is memoization?",
+      options: [
+        { text: "Memorizing algorithms", isCorrect: false },
+        { text: "Caching results of expensive function calls to avoid recomputation", isCorrect: true },
+        { text: "A type of sorting", isCorrect: false },
+        { text: "Storing algorithms in memory", isCorrect: false },
+      ],
+      explanation: "Memoization: store computed results in a map. Key DP optimization technique (top-down approach).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is AVL tree?",
+      options: [
+        { text: "A virtual BST", isCorrect: false },
+        { text: "A self-balancing BST where heights of left and right subtrees differ by at most 1", isCorrect: true },
+        { text: "A multiway search tree", isCorrect: false },
+        { text: "A tree with alternating values", isCorrect: false },
+      ],
+      explanation: "AVL tree: height-balanced BST. Rotations maintain balance. Guarantees O(log n) operations.",
+      timeLimit: 25,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 6. DBMS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  dbms: [
+    {
+      question: "What does ACID stand for in databases?",
+      options: [
+        { text: "Array, Cache, Index, Data", isCorrect: false },
+        { text: "Atomicity, Consistency, Isolation, Durability", isCorrect: true },
+        { text: "Access, Control, Integrity, Data", isCorrect: false },
+        { text: "Atomic, Concurrent, Indexed, Distributed", isCorrect: false },
+      ],
+      explanation: "ACID ensures reliable transactions: Atomicity (all or nothing), Consistency, Isolation, Durability.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is normalization in DBMS?",
+      options: [
+        { text: "Converting data to normal form for display", isCorrect: false },
+        { text: "Process of organizing data to reduce redundancy and dependency", isCorrect: true },
+        { text: "Compressing the database", isCorrect: false },
+        { text: "Backing up the database", isCorrect: false },
+      ],
+      explanation: "Normalization: eliminates redundancy, prevents anomalies. Forms: 1NF, 2NF, 3NF, BCNF.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a primary key?",
+      options: [
+        { text: "The first column in a table", isCorrect: false },
+        { text: "A column (or set of columns) that uniquely identifies each row", isCorrect: true },
+        { text: "A key used for encryption", isCorrect: false },
+        { text: "A foreign key reference", isCorrect: false },
+      ],
+      explanation: "Primary key: unique, non-null identifier for each record in a table.",
+      timeLimit: 15,
+    },
+    {
+      question: "What is a foreign key?",
+      options: [
+        { text: "A key from another database", isCorrect: false },
+        { text: "A column that references the primary key of another table — enforces referential integrity", isCorrect: true },
+        { text: "An encrypted key", isCorrect: false },
+        { text: "A composite key", isCorrect: false },
+      ],
+      explanation: "Foreign key creates a link between two tables, ensuring referenced records exist.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between WHERE and HAVING in SQL?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "WHERE filters rows before grouping; HAVING filters groups after GROUP BY", isCorrect: true },
+        { text: "HAVING is faster than WHERE", isCorrect: false },
+        { text: "WHERE is used with JOINs; HAVING is not", isCorrect: false },
+      ],
+      explanation: "WHERE: filters individual rows. HAVING: filters aggregated groups (used with GROUP BY).",
+      timeLimit: 25,
+    },
+    {
+      question: "What are the types of JOINs in SQL?",
+      options: [
+        { text: "INNER, LEFT, RIGHT, FULL OUTER JOIN", isCorrect: true },
+        { text: "MERGE, UNION, INTERSECT, EXCEPT", isCorrect: false },
+        { text: "SELECT, INSERT, UPDATE, DELETE", isCorrect: false },
+        { text: "PRIMARY, FOREIGN, UNIQUE, COMPOSITE", isCorrect: false },
+      ],
+      explanation: "INNER: matching rows. LEFT/RIGHT: all from one side + matches. FULL OUTER: all rows from both.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a transaction in DBMS?",
+      options: [
+        { text: "A table modification", isCorrect: false },
+        { text: "A unit of work that is either fully completed or fully rolled back", isCorrect: true },
+        { text: "A database connection", isCorrect: false },
+        { text: "A SQL query", isCorrect: false },
+      ],
+      explanation: "Transaction: BEGIN → operations → COMMIT (success) or ROLLBACK (failure). ACID properties apply.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is an index in a database?",
+      options: [
+        { text: "A copy of the entire table", isCorrect: false },
+        { text: "A data structure that speeds up row retrieval at the cost of additional storage", isCorrect: true },
+        { text: "A table constraint", isCorrect: false },
+        { text: "A database schema", isCorrect: false },
+      ],
+      explanation: "Index: like a book's index — allows fast lookup without scanning the whole table.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between DELETE, TRUNCATE, and DROP?",
+      options: [
+        { text: "They are identical", isCorrect: false },
+        { text: "DELETE removes rows (logged); TRUNCATE removes all rows fast; DROP removes table entirely", isCorrect: true },
+        { text: "TRUNCATE removes the table; DROP removes rows", isCorrect: false },
+        { text: "DELETE cannot be rolled back", isCorrect: false },
+      ],
+      explanation: "DELETE: row-by-row, can WHERE, rollback-able. TRUNCATE: fast, can't rollback. DROP: removes table.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a deadlock in DBMS?",
+      options: [
+        { text: "A slow query", isCorrect: false },
+        { text: "A situation where two transactions each hold a lock the other needs — both wait forever", isCorrect: true },
+        { text: "A database crash", isCorrect: false },
+        { text: "An infinite loop in a trigger", isCorrect: false },
+      ],
+      explanation: "Deadlock: T1 holds A, needs B. T2 holds B, needs A. Neither can proceed.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is 3NF (Third Normal Form)?",
+      options: [
+        { text: "All attributes are atomic", isCorrect: false },
+        { text: "No transitive dependency — non-key attributes depend only on the primary key", isCorrect: true },
+        { text: "No partial dependency", isCorrect: false },
+        { text: "All columns are unique", isCorrect: false },
+      ],
+      explanation: "3NF: no transitive dependencies. Every non-key attribute must depend on the key only.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is a view in SQL?",
+      options: [
+        { text: "A copy of a table", isCorrect: false },
+        { text: "A virtual table based on a SELECT query — no data stored", isCorrect: true },
+        { text: "A stored procedure", isCorrect: false },
+        { text: "A database diagram", isCorrect: false },
+      ],
+      explanation: "View: CREATE VIEW v AS SELECT... — acts like a table but data comes from the base query.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a stored procedure in DBMS?",
+      options: [
+        { text: "A saved query result", isCorrect: false },
+        { text: "A precompiled SQL code block stored in the database that can be reused", isCorrect: true },
+        { text: "A backup procedure", isCorrect: false },
+        { text: "A database schema", isCorrect: false },
+      ],
+      explanation: "Stored procedure: precompiled SQL + logic stored in DB. Reduces network traffic, reusable.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a trigger in DBMS?",
+      options: [
+        { text: "A scheduled task", isCorrect: false },
+        { text: "A special procedure that automatically executes in response to a table event", isCorrect: true },
+        { text: "A type of index", isCorrect: false },
+        { text: "A constraint", isCorrect: false },
+      ],
+      explanation: "Trigger: fires on INSERT/UPDATE/DELETE automatically. Used for auditing, validation.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is sharding in databases?",
+      options: [
+        { text: "Breaking data into encrypted pieces", isCorrect: false },
+        { text: "Horizontal partitioning — distributing rows across multiple database instances", isCorrect: true },
+        { text: "Vertical partitioning of columns", isCorrect: false },
+        { text: "Database backup strategy", isCorrect: false },
+      ],
+      explanation: "Sharding: splits large databases horizontally across servers for horizontal scalability.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the CAP theorem?",
+      options: [
+        { text: "Consistency, Availability, Partition tolerance — you can only guarantee 2 of 3", isCorrect: true },
+        { text: "Cache, Access, Performance theorem", isCorrect: false },
+        { text: "A theorem about SQL optimization", isCorrect: false },
+        { text: "Concurrent Access Policy", isCorrect: false },
+      ],
+      explanation: "CAP: distributed systems can't simultaneously guarantee all three. Choose 2: CA, CP, or AP.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is an ER diagram?",
+      options: [
+        { text: "Error Report diagram", isCorrect: false },
+        { text: "Entity-Relationship diagram — visual representation of database schema", isCorrect: true },
+        { text: "Execution Report diagram", isCorrect: false },
+        { text: "A UML class diagram for databases", isCorrect: false },
+      ],
+      explanation: "ER diagram: shows entities (tables), attributes, and relationships between them.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between OLTP and OLAP?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "OLTP handles real-time transactions; OLAP handles analytical queries on large datasets", isCorrect: true },
+        { text: "OLAP is for small databases", isCorrect: false },
+        { text: "OLTP is read-only; OLAP is write-only", isCorrect: false },
+      ],
+      explanation: "OLTP: many fast small transactions (banking). OLAP: complex analytical queries (data warehouse).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is query optimization in DBMS?",
+      options: [
+        { text: "Writing shorter SQL queries", isCorrect: false },
+        { text: "Process of selecting the most efficient query execution plan by the query optimizer", isCorrect: true },
+        { text: "Caching query results", isCorrect: false },
+        { text: "Compressing query strings", isCorrect: false },
+      ],
+      explanation: "Query optimizer: evaluates execution plans (index scan vs full scan, join order) and picks cheapest.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a composite key?",
+      options: [
+        { text: "A primary key with encryption", isCorrect: false },
+        { text: "A primary key consisting of two or more columns that together uniquely identify a row", isCorrect: true },
+        { text: "A key shared between two tables", isCorrect: false },
+        { text: "A generated key", isCorrect: false },
+      ],
+      explanation: "Composite key: (student_id, course_id) together are unique, though individually they may not be.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is referential integrity?",
+      options: [
+        { text: "Data accuracy guarantee", isCorrect: false },
+        { text: "Ensures foreign key values always reference existing primary key values", isCorrect: true },
+        { text: "A backup integrity check", isCorrect: false },
+        { text: "Index integrity constraint", isCorrect: false },
+      ],
+      explanation: "Referential integrity: prevents orphaned records — foreign key must point to existing primary key.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a NoSQL database?",
+      options: [
+        { text: "A database with no queries", isCorrect: false },
+        { text: "A non-relational database designed for scalability, flexible schema", isCorrect: true },
+        { text: "A database without tables", isCorrect: false },
+        { text: "A SQL database with no joins", isCorrect: false },
+      ],
+      explanation: "NoSQL: MongoDB (document), Redis (key-value), Cassandra (wide-column), Neo4j (graph).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a B+ Tree index?",
+      options: [
+        { text: "A binary search tree variant", isCorrect: false },
+        { text: "A balanced tree where all data is stored in leaf nodes, used for database indexes", isCorrect: true },
+        { text: "A type of hash index", isCorrect: false },
+        { text: "A B-tree with extra pointers", isCorrect: false },
+      ],
+      explanation: "B+ Tree: all records in leaf nodes (linked list). Internal nodes only store keys. Used in most RDBMS indexes.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is two-phase locking (2PL)?",
+      options: [
+        { text: "Locking a table twice", isCorrect: false },
+        { text: "A concurrency control protocol: growing phase (acquire locks) and shrinking phase (release locks)", isCorrect: true },
+        { text: "Two different types of locks", isCorrect: false },
+        { text: "A deadlock prevention technique", isCorrect: false },
+      ],
+      explanation: "2PL: guarantees serializability. Once a lock is released, no new locks can be acquired.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is a cursor in SQL?",
+      options: [
+        { text: "The mouse pointer on DB admin tools", isCorrect: false },
+        { text: "A database object used to traverse and process rows in a result set one at a time", isCorrect: true },
+        { text: "A pointer to a table column", isCorrect: false },
+        { text: "A reference to an index", isCorrect: false },
+      ],
+      explanation: "Cursor: row-by-row processing in stored procedures. Generally slower than set-based operations.",
+      timeLimit: 25,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 7. OPERATING SYSTEMS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  os: [
+    {
+      question: "What is a process vs a thread?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Process: independent program with own memory; Thread: lightweight unit within a process sharing memory", isCorrect: true },
+        { text: "Thread is heavier than a process", isCorrect: false },
+        { text: "Processes share memory; threads don't", isCorrect: false },
+      ],
+      explanation: "Process: isolated memory space. Thread: shares process memory, lighter context switch.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is deadlock and what are its four conditions (Coffman conditions)?",
+      options: [
+        { text: "Starvation, Preemption, Waiting, Allocation", isCorrect: false },
+        { text: "Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait", isCorrect: true },
+        { text: "Race condition, Livelock, Starvation, Aging", isCorrect: false },
+        { text: "Blocking, Waiting, Holding, Cycling", isCorrect: false },
+      ],
+      explanation: "Coffman conditions (all four must hold): Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is virtual memory?",
+      options: [
+        { text: "RAM on the GPU", isCorrect: false },
+        { text: "Technique using disk space to extend RAM, giving illusion of more memory", isCorrect: true },
+        { text: "A virtual machine's memory", isCorrect: false },
+        { text: "Cache memory", isCorrect: false },
+      ],
+      explanation: "Virtual memory: pages swap between RAM and disk. Allows running programs larger than physical RAM.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between preemptive and non-preemptive scheduling?",
+      options: [
+        { text: "Preemptive is slower", isCorrect: false },
+        { text: "Preemptive: OS can interrupt running process; non-preemptive: process runs until done", isCorrect: true },
+        { text: "Non-preemptive is used in real-time systems", isCorrect: false },
+        { text: "They are the same in modern OSes", isCorrect: false },
+      ],
+      explanation: "Preemptive: OS forcibly switches processes (Round Robin). Non-preemptive: process yields CPU voluntarily.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a semaphore in OS?",
+      options: [
+        { text: "A type of CPU register", isCorrect: false },
+        { text: "A synchronization primitive — integer variable accessed via P (wait) and V (signal) operations", isCorrect: true },
+        { text: "A memory segment", isCorrect: false },
+        { text: "A scheduling algorithm", isCorrect: false },
+      ],
+      explanation: "Semaphore: P(wait) decrements, V(signal) increments. Binary semaphore = mutex.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is paging in OS?",
+      options: [
+        { text: "Loading a program page by page from internet", isCorrect: false },
+        { text: "Memory management scheme dividing physical memory into fixed-size frames and logical into pages", isCorrect: true },
+        { text: "Dividing CPU time into pages", isCorrect: false },
+        { text: "A disk scheduling technique", isCorrect: false },
+      ],
+      explanation: "Paging: logical address = page number + offset. Eliminates external fragmentation.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is thrashing in OS?",
+      options: [
+        { text: "High CPU utilization", isCorrect: false },
+        { text: "When processes spend more time swapping pages than executing — severe performance degradation", isCorrect: true },
+        { text: "Disk fragmentation", isCorrect: false },
+        { text: "CPU overheating", isCorrect: false },
+      ],
+      explanation: "Thrashing: too many processes competing for frames, causing constant page faults.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Round Robin scheduling algorithm?",
+      options: [
+        { text: "Schedules by priority", isCorrect: false },
+        { text: "Each process gets a fixed time quantum cyclically, preemptive, fair", isCorrect: true },
+        { text: "Executes shortest job first", isCorrect: false },
+        { text: "Executes longest job first", isCorrect: false },
+      ],
+      explanation: "Round Robin: each process gets time quantum (e.g., 10ms), then preempted. Fair but higher context-switch overhead.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a critical section problem?",
+      options: [
+        { text: "A kernel bug", isCorrect: false },
+        { text: "Ensuring mutual exclusion when processes access shared resources", isCorrect: true },
+        { text: "A critical CPU instruction", isCorrect: false },
+        { text: "An OS crash scenario", isCorrect: false },
+      ],
+      explanation: "Critical section: code segment accessing shared resource. Must ensure mutual exclusion, progress, bounded waiting.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between internal and external fragmentation?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Internal: wasted space inside allocated block; External: free memory scattered in small non-contiguous chunks", isCorrect: true },
+        { text: "External fragmentation only occurs in paging", isCorrect: false },
+        { text: "Internal fragmentation only in segmentation", isCorrect: false },
+      ],
+      explanation: "Internal: paging wastes space inside frames. External: segmentation/variable allocation wastes space between allocations.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the purpose of the PCB (Process Control Block)?",
+      options: [
+        { text: "Controls CPU speed", isCorrect: false },
+        { text: "Stores all information about a process — state, registers, memory maps, PID", isCorrect: true },
+        { text: "Manages network connections", isCorrect: false },
+        { text: "Handles I/O operations", isCorrect: false },
+      ],
+      explanation: "PCB: OS data structure per process. Saved/restored on context switch.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the Banker's algorithm?",
+      options: [
+        { text: "A disk scheduling algorithm", isCorrect: false },
+        { text: "A deadlock avoidance algorithm that checks if resource allocation leads to safe state", isCorrect: true },
+        { text: "A memory allocation algorithm", isCorrect: false },
+        { text: "A page replacement algorithm", isCorrect: false },
+      ],
+      explanation: "Banker's algorithm: before granting resources, checks if system remains in safe state.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is LRU page replacement?",
+      options: [
+        { text: "Load Recent Update", isCorrect: false },
+        { text: "Least Recently Used — evicts the page not used for the longest time", isCorrect: true },
+        { text: "Last Recently Updated page", isCorrect: false },
+        { text: "A FIFO variant", isCorrect: false },
+      ],
+      explanation: "LRU: replace page unused for longest time. Good approximation of optimal but expensive to implement perfectly.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a context switch?",
+      options: [
+        { text: "Switching between user interfaces", isCorrect: false },
+        { text: "Saving current process state and loading another process's state into CPU", isCorrect: true },
+        { text: "Switching between RAM and disk", isCorrect: false },
+        { text: "Changing CPU clock speed", isCorrect: false },
+      ],
+      explanation: "Context switch: OS saves PCB of current process, loads PCB of next process. Has overhead.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a system call?",
+      options: [
+        { text: "A C function call", isCorrect: false },
+        { text: "Interface through which user programs request services from the OS kernel", isCorrect: true },
+        { text: "A hardware interrupt", isCorrect: false },
+        { text: "A network request", isCorrect: false },
+      ],
+      explanation: "System calls: read(), write(), fork(), exec() — transition from user mode to kernel mode.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between kernel mode and user mode?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Kernel mode: full hardware access; User mode: restricted access — protection ring", isCorrect: true },
+        { text: "User mode has more privileges", isCorrect: false },
+        { text: "Kernel mode only for device drivers", isCorrect: false },
+      ],
+      explanation: "Dual mode: kernel (ring 0) — unrestricted. User (ring 3) — cannot directly access hardware.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is demand paging?",
+      options: [
+        { text: "Loading all pages at startup", isCorrect: false },
+        { text: "Pages loaded into memory only when needed — triggered by page fault", isCorrect: true },
+        { text: "Demanding more memory from OS", isCorrect: false },
+        { text: "Pre-loading all pages of frequently used programs", isCorrect: false },
+      ],
+      explanation: "Demand paging: lazy loading. Page fault triggers OS to load page from disk to RAM.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is IPC (Inter-Process Communication)?",
+      options: [
+        { text: "Internet Protocol Communication", isCorrect: false },
+        { text: "Mechanisms for processes to communicate: pipes, shared memory, message queues, sockets", isCorrect: true },
+        { text: "Internal process control", isCorrect: false },
+        { text: "CPU interrupt processing", isCorrect: false },
+      ],
+      explanation: "IPC methods: pipes (parent-child), shared memory (fastest), message queues, sockets (network).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between mutex and semaphore?",
+      options: [
+        { text: "Mutex is faster", isCorrect: false },
+        { text: "Mutex: binary lock with ownership (only locker can unlock); Semaphore: counting signal without ownership", isCorrect: true },
+        { text: "Semaphore is only binary", isCorrect: false },
+        { text: "They are identical", isCorrect: false },
+      ],
+      explanation: "Mutex: owner-only unlock, for mutual exclusion. Semaphore: any thread can signal, for synchronization.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a zombie process?",
+      options: [
+        { text: "A malicious process", isCorrect: false },
+        { text: "A terminated process whose entry remains in the process table until parent reads exit status", isCorrect: true },
+        { text: "A process consuming 100% CPU", isCorrect: false },
+        { text: "A process with no parent", isCorrect: false },
+      ],
+      explanation: "Zombie: child finished but parent hasn't called wait(). PCB still in process table.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is starvation in OS scheduling?",
+      options: [
+        { text: "Low CPU utilization", isCorrect: false },
+        { text: "A process waiting indefinitely because higher priority processes keep running", isCorrect: true },
+        { text: "Disk running out of space", isCorrect: false },
+        { text: "Deadlock variant", isCorrect: false },
+      ],
+      explanation: "Starvation: low priority processes may never execute. Solved by aging (gradually increasing priority).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a monolithic kernel?",
+      options: [
+        { text: "A kernel with one process", isCorrect: false },
+        { text: "A kernel where all OS services run in kernel space as one large program", isCorrect: true },
+        { text: "A kernel for single-core CPUs", isCorrect: false },
+        { text: "A tiny minimal kernel", isCorrect: false },
+      ],
+      explanation: "Monolithic: Linux. All services (drivers, FS, networking) in kernel space. Fast but large.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the fork() system call?",
+      options: [
+        { text: "Creates a new thread", isCorrect: false },
+        { text: "Creates a copy of the calling process (child process)", isCorrect: true },
+        { text: "Terminates a process", isCorrect: false },
+        { text: "Loads a new program", isCorrect: false },
+      ],
+      explanation: "fork(): creates identical child process. Returns 0 to child, child PID to parent.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is copy-on-write (COW)?",
+      options: [
+        { text: "Copying data to disk on write", isCorrect: false },
+        { text: "Optimization: shared pages only copied when one process modifies them", isCorrect: true },
+        { text: "A file system technique", isCorrect: false },
+        { text: "Write caching strategy", isCorrect: false },
+      ],
+      explanation: "COW: after fork(), parent and child share pages. A copy is made only when either modifies a page.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between logical and physical address?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Logical address: generated by CPU (virtual); Physical address: actual RAM location, translated by MMU", isCorrect: true },
+        { text: "Physical address is used in programs", isCorrect: false },
+        { text: "Logical address is faster to access", isCorrect: false },
+      ],
+      explanation: "Logical (virtual) address: used by programs. MMU (Memory Management Unit) translates to physical address.",
+      timeLimit: 25,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 8. COA — Computer Organization & Architecture
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  coa: [
+    {
+      question: "What is the difference between RISC and CISC?",
+      options: [
+        { text: "RISC has more instructions; CISC has fewer", isCorrect: false },
+        { text: "RISC: simple fixed-length instructions, many registers; CISC: complex variable-length instructions", isCorrect: true },
+        { text: "CISC is always faster", isCorrect: false },
+        { text: "RISC uses more memory", isCorrect: false },
+      ],
+      explanation: "RISC (ARM): simple, pipelined, load-store. CISC (x86): complex instructions, memory-to-memory ops.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is pipelining in CPU architecture?",
+      options: [
+        { text: "A type of memory bus", isCorrect: false },
+        { text: "Overlapping execution of multiple instructions by dividing execution into stages", isCorrect: true },
+        { text: "A cache organization technique", isCorrect: false },
+        { text: "Connecting multiple CPUs", isCorrect: false },
+      ],
+      explanation: "Pipeline stages: IF, ID, EX, MEM, WB. Multiple instructions in different stages simultaneously.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is cache memory and what are its levels?",
+      options: [
+        { text: "A type of virtual memory", isCorrect: false },
+        { text: "Fast SRAM between CPU and RAM. L1 (fastest/smallest), L2, L3 (largest/slowest)", isCorrect: true },
+        { text: "A disk cache", isCorrect: false },
+        { text: "Main memory cache", isCorrect: false },
+      ],
+      explanation: "Cache hierarchy: L1 (KB, 1-4 cycles), L2 (MB, ~10 cycles), L3 (shared, ~40 cycles). Exploits locality.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Von Neumann architecture?",
+      options: [
+        { text: "A parallel processing architecture", isCorrect: false },
+        { text: "Architecture where program data and instructions share the same memory and bus", isCorrect: true },
+        { text: "A GPU architecture", isCorrect: false },
+        { text: "A Harvard architecture variant", isCorrect: false },
+      ],
+      explanation: "Von Neumann: single memory for data+instructions. Von Neumann bottleneck: memory bus limits throughput.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between synchronous and asynchronous buses?",
+      options: [
+        { text: "No practical difference", isCorrect: false },
+        { text: "Synchronous: clock-driven, fixed timing; Asynchronous: handshake-based, flexible timing", isCorrect: true },
+        { text: "Asynchronous buses are faster always", isCorrect: false },
+        { text: "Synchronous is for data; asynchronous is for addresses", isCorrect: false },
+      ],
+      explanation: "Synchronous: all devices use shared clock. Asynchronous: request-acknowledge handshake, no shared clock.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is data hazard in pipelining?",
+      options: [
+        { text: "Data corruption in cache", isCorrect: false },
+        { text: "When an instruction depends on result of a previous instruction not yet written back", isCorrect: true },
+        { text: "A pipeline stage failure", isCorrect: false },
+        { text: "Cache miss", isCorrect: false },
+      ],
+      explanation: "Data hazard (RAW): Read After Write. Solved by forwarding/bypassing or pipeline stalls (NOPs).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between big endian and little endian?",
+      options: [
+        { text: "Big endian stores bytes alphabetically", isCorrect: false },
+        { text: "Big endian: MSB at lowest address; Little endian: LSB at lowest address", isCorrect: true },
+        { text: "Little endian is used only in embedded systems", isCorrect: false },
+        { text: "They differ only in bit ordering", isCorrect: false },
+      ],
+      explanation: "For 0x12345678: Big endian stores 12 34 56 78. Little endian stores 78 56 34 12.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is instruction pipelining hazard?",
+      options: [
+        { text: "Hardware failure", isCorrect: false },
+        { text: "Conditions that prevent next instruction from executing in designated clock cycle: structural, data, control hazards", isCorrect: true },
+        { text: "Memory overflow", isCorrect: false },
+        { text: "Cache replacement issue", isCorrect: false },
+      ],
+      explanation: "3 hazards: Structural (resource conflict), Data (dependency), Control (branch uncertainty).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is DMA (Direct Memory Access)?",
+      options: [
+        { text: "Direct Memory Allocation", isCorrect: false },
+        { text: "Hardware allowing I/O devices to transfer data to/from memory without CPU involvement", isCorrect: true },
+        { text: "A type of cache", isCorrect: false },
+        { text: "A memory addressing mode", isCorrect: false },
+      ],
+      explanation: "DMA: frees CPU during bulk I/O transfers. DMA controller manages memory ↔ I/O device transfer.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is 2's complement representation?",
+      options: [
+        { text: "Storing negative numbers with a minus sign bit only", isCorrect: false },
+        { text: "Method to represent signed integers: invert all bits then add 1 for negative numbers", isCorrect: true },
+        { text: "Multiplying a number by 2", isCorrect: false },
+        { text: "A floating point format", isCorrect: false },
+      ],
+      explanation: "2's complement: -x = ~x + 1. Range for n bits: -2^(n-1) to 2^(n-1) - 1. Only one zero representation.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between Harvard and Von Neumann architecture?",
+      options: [
+        { text: "Harvard has more cores", isCorrect: false },
+        { text: "Harvard has separate instruction and data memories; Von Neumann uses shared memory", isCorrect: true },
+        { text: "Von Neumann is newer", isCorrect: false },
+        { text: "Harvard is only for GPUs", isCorrect: false },
+      ],
+      explanation: "Harvard: separate buses for instructions and data — faster (no bottleneck). Used in microcontrollers, DSPs.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is branch prediction?",
+      options: [
+        { text: "Predicting CPU temperature", isCorrect: false },
+        { text: "CPU guessing which branch of conditional code to prefetch to reduce control hazards", isCorrect: true },
+        { text: "Predicting memory access patterns", isCorrect: false },
+        { text: "A compiler optimization", isCorrect: false },
+      ],
+      explanation: "Branch prediction: CPU speculatively executes one branch. If wrong, pipeline flush penalty.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is cache coherence in multiprocessor systems?",
+      options: [
+        { text: "All caches have same size", isCorrect: false },
+        { text: "Ensuring all processors see a consistent view of memory despite their individual caches", isCorrect: true },
+        { text: "Cache synchronization with disk", isCorrect: false },
+        { text: "Keeping cache lines aligned", isCorrect: false },
+      ],
+      explanation: "Cache coherence: MESI protocol ensures all CPU caches have consistent data for shared memory.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is SIMD?",
+      options: [
+        { text: "Single Instruction Multiple Displays", isCorrect: false },
+        { text: "Single Instruction Multiple Data — one instruction operates on multiple data elements simultaneously", isCorrect: true },
+        { text: "Simultaneous Instruction and Memory Dispatch", isCorrect: false },
+        { text: "Sequential Instruction Multiple Decode", isCorrect: false },
+      ],
+      explanation: "SIMD: used in multimedia, ML. SSE/AVX on x86 process 128/256 bits in one instruction.",
+      timeLimit: 25,
+    },
+    {
+      question: "What are addressing modes in computer architecture?",
+      options: [
+        { text: "Methods of accessing I/O", isCorrect: false },
+        { text: "Ways to specify operand location: immediate, direct, indirect, register, indexed, etc.", isCorrect: true },
+        { text: "Memory bus modes", isCorrect: false },
+        { text: "Cache access methods", isCorrect: false },
+      ],
+      explanation: "Addressing modes: Immediate (value in instruction), Direct (memory address), Indirect, Register, Base+Offset.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is cache mapping: direct mapped vs set associative?",
+      options: [
+        { text: "No difference in performance", isCorrect: false },
+        { text: "Direct mapped: one location per memory block; Set associative: n locations (ways) per set — fewer conflicts", isCorrect: true },
+        { text: "Direct mapped is always better", isCorrect: false },
+        { text: "Set associative uses more memory by design", isCorrect: false },
+      ],
+      explanation: "Direct map: simple, fast, high conflict. Set associative: fewer misses, more complex. Fully associative: fewest misses, most complex.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is superscalar architecture?",
+      options: [
+        { text: "A very large-scale processor", isCorrect: false },
+        { text: "CPU with multiple execution units that execute more than one instruction per clock cycle", isCorrect: true },
+        { text: "A multi-core processor only", isCorrect: false },
+        { text: "A GPU architecture type", isCorrect: false },
+      ],
+      explanation: "Superscalar: multiple pipelines. Out-of-order execution. Modern CPUs execute 4-8 instructions per cycle.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is IEEE 754 floating point standard?",
+      options: [
+        { text: "An integer storage format", isCorrect: false },
+        { text: "Standard for floating-point arithmetic: sign, exponent, mantissa fields", isCorrect: true },
+        { text: "A network protocol standard", isCorrect: false },
+        { text: "A CPU instruction set standard", isCorrect: false },
+      ],
+      explanation: "IEEE 754: float = 1 sign bit + 8 exponent bits + 23 mantissa bits. Double: 1+11+52.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the role of the ALU in a CPU?",
+      options: [
+        { text: "Manages memory allocation", isCorrect: false },
+        { text: "Performs arithmetic (add, subtract) and logical (AND, OR, NOT) operations", isCorrect: true },
+        { text: "Controls instruction flow", isCorrect: false },
+        { text: "Manages cache memory", isCorrect: false },
+      ],
+      explanation: "ALU: Arithmetic Logic Unit — core computational unit of the CPU. Takes operands from registers.",
+      timeLimit: 15,
+    },
+    {
+      question: "What is out-of-order execution?",
+      options: [
+        { text: "CPU executing random instructions", isCorrect: false },
+        { text: "CPU executes instructions in an order different from program order to maximize resource utilization", isCorrect: true },
+        { text: "A pipeline hazard", isCorrect: false },
+        { text: "Instruction prefetching", isCorrect: false },
+      ],
+      explanation: "OoOE: CPU dynamically reorders independent instructions to avoid stalls while maintaining logical correctness.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the purpose of registers in a CPU?",
+      options: [
+        { text: "Long-term data storage", isCorrect: false },
+        { text: "Fastest storage directly in CPU — holds operands, addresses, and intermediate results", isCorrect: true },
+        { text: "Network address storage", isCorrect: false },
+        { text: "Cache management", isCorrect: false },
+      ],
+      explanation: "Registers: 64/128-bit storage within CPU. Access in 1 cycle. PC (program counter), SP (stack pointer), general-purpose.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is memory interleaving?",
+      options: [
+        { text: "Alternating between RAM types", isCorrect: false },
+        { text: "Distributing successive memory addresses across multiple memory banks for parallel access", isCorrect: true },
+        { text: "A cache replacement policy", isCorrect: false },
+        { text: "Interleaving instruction and data caches", isCorrect: false },
+      ],
+      explanation: "Memory interleaving: consecutive addresses in different banks → concurrent access → higher bandwidth.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between control unit (CU) and data path?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "CU: directs operations by generating control signals; Data path: hardware that performs operations (ALU, registers)", isCorrect: true },
+        { text: "Data path handles I/O; CU handles memory", isCorrect: false },
+        { text: "CU is software; data path is hardware", isCorrect: false },
+      ],
+      explanation: "CU: generates signals (read, write, ALU op). Datapath: ALU, registers, buses — does the actual work.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is throughput vs latency in computer architecture?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Latency: time to complete one task; Throughput: number of tasks completed per unit time", isCorrect: true },
+        { text: "Throughput is always more important", isCorrect: false },
+        { text: "Latency is measured in MHz", isCorrect: false },
+      ],
+      explanation: "Latency: one operation delay. Throughput: operations/second. Pipelining improves throughput but not latency.",
+      timeLimit: 20,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 9. COMPUTER NETWORKS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  networks: [
+    {
+      question: "What are the 7 layers of the OSI model?",
+      options: [
+        { text: "Physical, Data Link, Network, Transport, Session, Presentation, Application", isCorrect: true },
+        { text: "Hardware, Software, Network, Protocol, Session, Data, Application", isCorrect: false },
+        { text: "Bits, Frames, Packets, Segments, Data, Application, Physical", isCorrect: false },
+        { text: "Physical, MAC, IP, TCP, HTTP, SSL, DNS", isCorrect: false },
+      ],
+      explanation: "OSI: Please Do Not Throw Sausage Pizza Away — Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the difference between TCP and UDP?",
+      options: [
+        { text: "TCP is faster; UDP is reliable", isCorrect: false },
+        { text: "TCP: reliable, ordered, connection-based; UDP: unreliable, faster, connectionless", isCorrect: true },
+        { text: "UDP has error correction; TCP doesn't", isCorrect: false },
+        { text: "They are the same in modern networks", isCorrect: false },
+      ],
+      explanation: "TCP: handshake, ACK, ordered delivery — HTTP, FTP. UDP: no guarantee — DNS, video streaming, gaming.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the 3-way TCP handshake?",
+      options: [
+        { text: "SYN → SYN-ACK → FIN", isCorrect: false },
+        { text: "SYN → SYN-ACK → ACK", isCorrect: true },
+        { text: "ACK → SYN → ACK", isCorrect: false },
+        { text: "CONNECT → ACCEPT → SEND", isCorrect: false },
+      ],
+      explanation: "TCP 3-way handshake: Client sends SYN → Server responds SYN-ACK → Client sends ACK → Connected.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is DHCP?",
+      options: [
+        { text: "Dynamic HTML Control Protocol", isCorrect: false },
+        { text: "Dynamic Host Configuration Protocol — automatically assigns IP addresses to devices", isCorrect: true },
+        { text: "Direct HTTP Connection Protocol", isCorrect: false },
+        { text: "Domain Hosting Control Panel", isCorrect: false },
+      ],
+      explanation: "DHCP: automatically assigns IP, subnet mask, gateway, DNS to network devices.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between IPv4 and IPv6?",
+      options: [
+        { text: "No significant difference", isCorrect: false },
+        { text: "IPv4: 32-bit (~4 billion addresses); IPv6: 128-bit (340 undecillion addresses)", isCorrect: true },
+        { text: "IPv6 is slower than IPv4", isCorrect: false },
+        { text: "IPv4 has more security features", isCorrect: false },
+      ],
+      explanation: "IPv4: 32-bit (e.g., 192.168.1.1). IPv6: 128-bit (e.g., 2001:0db8::1). Solves address exhaustion.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is DNS?",
+      options: [
+        { text: "Data Network Security", isCorrect: false },
+        { text: "Domain Name System — translates human-readable domain names to IP addresses", isCorrect: true },
+        { text: "Dynamic Network Server", isCorrect: false },
+        { text: "Distributed Node Service", isCorrect: false },
+      ],
+      explanation: "DNS: like a phone book for the internet. google.com → 142.250.x.x.",
+      timeLimit: 15,
+    },
+    {
+      question: "What is subnetting?",
+      options: [
+        { text: "Building sub-networks under the internet", isCorrect: false },
+        { text: "Dividing a network into smaller sub-networks using subnet masks", isCorrect: true },
+        { text: "Sub-routing protocol", isCorrect: false },
+        { text: "A type of VPN", isCorrect: false },
+      ],
+      explanation: "Subnetting: 192.168.1.0/24 → /25 splits into two subnets. Subnet mask defines network/host portions.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is ARP (Address Resolution Protocol)?",
+      options: [
+        { text: "Address Routing Protocol", isCorrect: false },
+        { text: "Maps IP addresses to MAC addresses on a local network", isCorrect: true },
+        { text: "Assigns IP addresses automatically", isCorrect: false },
+        { text: "Resolves domain names to IP", isCorrect: false },
+      ],
+      explanation: "ARP: broadcasts 'Who has IP x.x.x.x?' → device replies with its MAC address.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between a hub, switch, and router?",
+      options: [
+        { text: "They are the same device", isCorrect: false },
+        { text: "Hub: broadcasts to all; Switch: forwards to specific MAC; Router: routes between networks using IP", isCorrect: true },
+        { text: "Router works at Layer 2; Switch at Layer 3", isCorrect: false },
+        { text: "Switch broadcasts; Hub is selective", isCorrect: false },
+      ],
+      explanation: "Hub: Layer 1, dumb broadcast. Switch: Layer 2, MAC-based forwarding. Router: Layer 3, IP-based routing.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is NAT (Network Address Translation)?",
+      options: [
+        { text: "A type of DNS", isCorrect: false },
+        { text: "Maps private IP addresses to a public IP for internet communication", isCorrect: true },
+        { text: "Network Allocation Table", isCorrect: false },
+        { text: "A firewall technique", isCorrect: false },
+      ],
+      explanation: "NAT: router translates private IPs (192.168.x.x) → one public IP for outbound traffic.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a firewall?",
+      options: [
+        { text: "A physical wall protecting servers", isCorrect: false },
+        { text: "Network security system monitoring and controlling incoming/outgoing traffic based on rules", isCorrect: true },
+        { text: "An antivirus program", isCorrect: false },
+        { text: "A VPN gateway", isCorrect: false },
+      ],
+      explanation: "Firewall: filters packets by IP, port, protocol. Can be hardware (Cisco ASA) or software (iptables).",
+      timeLimit: 15,
+    },
+    {
+      question: "What is the difference between HTTP and HTTPS?",
+      options: [
+        { text: "HTTPS is faster than HTTP", isCorrect: false },
+        { text: "HTTPS is HTTP over TLS/SSL — encrypted, secure communication", isCorrect: true },
+        { text: "HTTP uses port 443; HTTPS uses port 80", isCorrect: false },
+        { text: "They are identical now", isCorrect: false },
+      ],
+      explanation: "HTTP: plaintext, port 80. HTTPS: TLS-encrypted, port 443. HTTPS prevents eavesdropping, MITM attacks.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the sliding window protocol?",
+      options: [
+        { text: "A GUI window management protocol", isCorrect: false },
+        { text: "Flow control mechanism allowing multiple frames in transit before waiting for acknowledgment", isCorrect: true },
+        { text: "A congestion control algorithm", isCorrect: false },
+        { text: "A routing window", isCorrect: false },
+      ],
+      explanation: "Sliding window: sender can transmit W frames without ACK. Improves throughput over stop-and-wait.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is CSMA/CD?",
+      options: [
+        { text: "Computer Science Multiple Access / Collision Detection", isCorrect: false },
+        { text: "Carrier Sense Multiple Access with Collision Detection — Ethernet's access method", isCorrect: true },
+        { text: "Core System MAC Address / Core Detection", isCorrect: false },
+        { text: "A wireless protocol", isCorrect: false },
+      ],
+      explanation: "CSMA/CD: sense if medium is free, transmit, detect collision, back off randomly, retry.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is BGP (Border Gateway Protocol)?",
+      options: [
+        { text: "A local area network protocol", isCorrect: false },
+        { text: "The internet's routing protocol — exchanges routing info between autonomous systems", isCorrect: true },
+        { text: "A browser gateway protocol", isCorrect: false },
+        { text: "A transport layer protocol", isCorrect: false },
+      ],
+      explanation: "BGP: the protocol that makes the internet work. ISPs and large networks use it to exchange routes.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a VLAN?",
+      options: [
+        { text: "Virtual LAN — logical grouping of devices on different physical segments into one broadcast domain", isCorrect: true },
+        { text: "A virtual machine's network adapter", isCorrect: false },
+        { text: "A type of VPN", isCorrect: false },
+        { text: "Very Large Area Network", isCorrect: false },
+      ],
+      explanation: "VLAN: separates network traffic logically. Devices in same VLAN can communicate regardless of physical location.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between symmetric and asymmetric encryption?",
+      options: [
+        { text: "Symmetric is more secure", isCorrect: false },
+        { text: "Symmetric: same key for encrypt/decrypt; Asymmetric: public key encrypt, private key decrypt", isCorrect: true },
+        { text: "Asymmetric uses only one key", isCorrect: false },
+        { text: "They are now identical with TLS 1.3", isCorrect: false },
+      ],
+      explanation: "Symmetric (AES): fast, shared key. Asymmetric (RSA): public/private keypair, slower, used for key exchange.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a CDN (Content Delivery Network)?",
+      options: [
+        { text: "A type of database", isCorrect: false },
+        { text: "Distributed servers caching content closer to users for faster delivery", isCorrect: true },
+        { text: "A content management system", isCorrect: false },
+        { text: "A network monitoring tool", isCorrect: false },
+      ],
+      explanation: "CDN: edge servers worldwide cache static assets (JS, images). Reduces latency, origin server load.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is QoS (Quality of Service)?",
+      options: [
+        { text: "Measuring website uptime", isCorrect: false },
+        { text: "Mechanism to prioritize certain network traffic types for performance guarantees", isCorrect: true },
+        { text: "A network security standard", isCorrect: false },
+        { text: "A server benchmark", isCorrect: false },
+      ],
+      explanation: "QoS: prioritizes voice/video over file downloads. Uses DSCP markings, traffic shaping.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a man-in-the-middle (MITM) attack?",
+      options: [
+        { text: "A DDoS attack variant", isCorrect: false },
+        { text: "Attacker secretly intercepts and possibly alters communications between two parties", isCorrect: true },
+        { text: "SQL injection through a proxy", isCorrect: false },
+        { text: "A social engineering attack", isCorrect: false },
+      ],
+      explanation: "MITM: attacker positions between client and server, reading/modifying traffic. HTTPS/TLS prevents this.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is congestion control in TCP?",
+      options: [
+        { text: "Controlling network hardware", isCorrect: false },
+        { text: "Mechanisms to prevent too much data from being injected into the network: slow start, AIMD", isCorrect: true },
+        { text: "Flow control for the receiver", isCorrect: false },
+        { text: "DNS load balancing", isCorrect: false },
+      ],
+      explanation: "TCP congestion control: Slow Start, Congestion Avoidance, Fast Retransmit, Fast Recovery.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a socket in networking?",
+      options: [
+        { text: "A physical network port", isCorrect: false },
+        { text: "An endpoint of a two-way communication link — identified by IP address + port number", isCorrect: true },
+        { text: "A type of network card", isCorrect: false },
+        { text: "A firewall rule", isCorrect: false },
+      ],
+      explanation: "Socket = IP:Port. Two sockets (client+server) form a connection. TCP socket guarantees delivery.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is OSPF?",
+      options: [
+        { text: "Open Service Protocol Framework", isCorrect: false },
+        { text: "Open Shortest Path First — link-state routing protocol using Dijkstra's algorithm", isCorrect: true },
+        { text: "Optical Signal Processing Format", isCorrect: false },
+        { text: "A transport layer protocol", isCorrect: false },
+      ],
+      explanation: "OSPF: interior gateway protocol. Each router has complete topology map, runs Dijkstra's for shortest paths.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is SSL/TLS?",
+      options: [
+        { text: "Server Side Logic / Transmission Layer Service", isCorrect: false },
+        { text: "Cryptographic protocols providing secure communication over networks", isCorrect: true },
+        { text: "Static Site Libraries / Transfer Layer Security", isCorrect: false },
+        { text: "A type of firewall protocol", isCorrect: false },
+      ],
+      explanation: "TLS (successor to SSL): provides authentication, encryption, integrity for HTTPS, email, VPN.",
+      timeLimit: 20,
+    },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 10. ENGINEERING MATHEMATICS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  maths: [
+    {
+      question: "What is the derivative of sin(x)?",
+      options: [
+        { text: "-sin(x)", isCorrect: false },
+        { text: "cos(x)", isCorrect: true },
+        { text: "-cos(x)", isCorrect: false },
+        { text: "tan(x)", isCorrect: false },
+      ],
+      explanation: "d/dx[sin(x)] = cos(x). Memorize: sin→cos→-sin→-cos→sin (cyclic pattern).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the value of e (Euler's number) approximately?",
+      options: [
+        { text: "2.718", isCorrect: true },
+        { text: "3.141", isCorrect: false },
+        { text: "1.618", isCorrect: false },
+        { text: "2.303", isCorrect: false },
+      ],
+      explanation: "e ≈ 2.71828... Natural base of logarithms. e = lim(1 + 1/n)^n as n→∞.",
+      timeLimit: 15,
+    },
+    {
+      question: "What does the Laplace transform do?",
+      options: [
+        { text: "Converts time-domain signals to frequency domain (s-domain)", isCorrect: true },
+        { text: "Converts digital signals to analog", isCorrect: false },
+        { text: "Transforms matrices to vectors", isCorrect: false },
+        { text: "Converts differential equations to algebraic directly for all domains", isCorrect: false },
+      ],
+      explanation: "Laplace: converts ODE to algebraic equation in s-domain. Used in control systems, circuit analysis.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a determinant of a matrix?",
+      options: [
+        { text: "The sum of all matrix elements", isCorrect: false },
+        { text: "A scalar value encoding matrix properties — det=0 means singular (non-invertible)", isCorrect: true },
+        { text: "The trace of the matrix", isCorrect: false },
+        { text: "The largest eigenvalue", isCorrect: false },
+      ],
+      explanation: "det(A): geometric = volume scaling factor. det=0: matrix singular, no inverse, system has no unique solution.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is Fourier Series?",
+      options: [
+        { text: "A series of power functions", isCorrect: false },
+        { text: "Represents periodic functions as sum of sine and cosine terms", isCorrect: true },
+        { text: "A convergence test for series", isCorrect: false },
+        { text: "A numerical integration method", isCorrect: false },
+      ],
+      explanation: "Fourier series: f(x) = a₀/2 + Σ(aₙcos(nx) + bₙsin(nx)). Decomposes signals into frequencies.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is an eigenvalue?",
+      options: [
+        { text: "The diagonal of a matrix", isCorrect: false },
+        { text: "Scalar λ such that Av = λv for non-zero vector v", isCorrect: true },
+        { text: "The rank of a matrix", isCorrect: false },
+        { text: "The determinant of a matrix", isCorrect: false },
+      ],
+      explanation: "Eigenvalue: Av = λv. A scales eigenvector v by λ. Used in PCA, stability analysis, quantum mechanics.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Taylor series expansion of e^x?",
+      options: [
+        { text: "1 - x + x²/2! - x³/3! + ...", isCorrect: false },
+        { text: "1 + x + x²/2! + x³/3! + ... (sum of xⁿ/n!)", isCorrect: true },
+        { text: "x + x³/3! + x⁵/5! + ...", isCorrect: false },
+        { text: "1 + x + x² + x³ + ...", isCorrect: false },
+      ],
+      explanation: "e^x = Σ xⁿ/n! = 1 + x + x²/2! + x³/3! + ... Converges for all x.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is Bayes' theorem used for?",
+      options: [
+        { text: "Matrix multiplication", isCorrect: false },
+        { text: "Calculating conditional probability: P(A|B) = P(B|A)·P(A) / P(B)", isCorrect: true },
+        { text: "Integration of probability density functions", isCorrect: false },
+        { text: "Fourier analysis of probability distributions", isCorrect: false },
+      ],
+      explanation: "Bayes: P(A|B) = P(B|A)·P(A)/P(B). Used in ML classifiers, spam detection, medical diagnosis.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the integral of 1/x?",
+      options: [
+        { text: "x²/2", isCorrect: false },
+        { text: "ln|x| + C", isCorrect: true },
+        { text: "-1/x²", isCorrect: false },
+        { text: "e^x", isCorrect: false },
+      ],
+      explanation: "∫(1/x)dx = ln|x| + C. The natural log is the antiderivative of 1/x.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is Boolean algebra used for in CS?",
+      options: [
+        { text: "Only for mathematical proofs", isCorrect: false },
+        { text: "Digital circuit design, logic gates, and programming conditions using AND, OR, NOT operations", isCorrect: true },
+        { text: "Floating point arithmetic", isCorrect: false },
+        { text: "Matrix operations only", isCorrect: false },
+      ],
+      explanation: "Boolean algebra: operates on {0,1}. Basis of digital logic, CPU design, conditional programming.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the Big O of multiplying two n×n matrices (naive algorithm)?",
+      options: [
+        { text: "O(n²)", isCorrect: false },
+        { text: "O(n³)", isCorrect: true },
+        { text: "O(n log n)", isCorrect: false },
+        { text: "O(n⁴)", isCorrect: false },
+      ],
+      explanation: "Naive matrix multiplication: O(n³) — 3 nested loops. Strassen's: O(n^2.807).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a probability density function (PDF)?",
+      options: [
+        { text: "A histogram of discrete values", isCorrect: false },
+        { text: "A function f(x) where P(a≤X≤b) = ∫f(x)dx from a to b, for continuous random variables", isCorrect: true },
+        { text: "Probability of exact values for continuous distributions", isCorrect: false },
+        { text: "The cumulative distribution function", isCorrect: false },
+      ],
+      explanation: "PDF: f(x)≥0, integrates to 1. P(a≤X≤b) = area under curve. Not probability at a point.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the rank of a matrix?",
+      options: [
+        { text: "The largest element in the matrix", isCorrect: false },
+        { text: "The number of linearly independent rows (or columns)", isCorrect: true },
+        { text: "The trace of the matrix", isCorrect: false },
+        { text: "The number of non-zero elements", isCorrect: false },
+      ],
+      explanation: "Rank = dimension of column space = number of pivots in row echelon form.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the normal (Gaussian) distribution?",
+      options: [
+        { text: "A discrete probability distribution", isCorrect: false },
+        { text: "A symmetric bell-shaped distribution defined by mean μ and standard deviation σ", isCorrect: true },
+        { text: "A uniform probability distribution", isCorrect: false },
+        { text: "An exponential distribution variant", isCorrect: false },
+      ],
+      explanation: "Normal: 68-95-99.7 rule. 68% within 1σ, 95% within 2σ, 99.7% within 3σ of mean.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is numerical integration (e.g., Simpson's rule)?",
+      options: [
+        { text: "Solving equations numerically", isCorrect: false },
+        { text: "Approximating definite integrals when analytical solution is hard", isCorrect: true },
+        { text: "Counting numbers in a set", isCorrect: false },
+        { text: "Differentiation using finite differences", isCorrect: false },
+      ],
+      explanation: "Numerical integration: Trapezoidal (linear), Simpson's 1/3 (quadratic), Gaussian quadrature.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is the Pigeonhole Principle?",
+      options: [
+        { text: "A sorting algorithm", isCorrect: false },
+        { text: "If n+1 items fit in n containers, at least one container has 2+ items", isCorrect: true },
+        { text: "A graph theory theorem", isCorrect: false },
+        { text: "A probability theorem", isCorrect: false },
+      ],
+      explanation: "Pigeonhole: fundamental combinatorics principle. Used to prove existence of collisions in hashing.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is partial differentiation?",
+      options: [
+        { text: "Differentiating only part of an expression", isCorrect: false },
+        { text: "Derivative of a multi-variable function with respect to one variable, treating others as constants", isCorrect: true },
+        { text: "A numerical differentiation method", isCorrect: false },
+        { text: "Differentiating improper integrals", isCorrect: false },
+      ],
+      explanation: "∂f/∂x: differentiate f(x,y) w.r.t. x, treat y as constant. Used in ML gradient computation.",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a generating function in discrete math?",
+      options: [
+        { text: "A function that generates random numbers", isCorrect: false },
+        { text: "A power series Σaₙxⁿ encoding a sequence {aₙ} for combinatorial analysis", isCorrect: true },
+        { text: "A function for generating matrices", isCorrect: false },
+        { text: "A recursive function", isCorrect: false },
+      ],
+      explanation: "Generating functions: encode sequences as coefficients. Solve recurrences, count combinations.",
+      timeLimit: 30,
+    },
+    {
+      question: "What is the Chain Rule in calculus?",
+      options: [
+        { text: "A rule for adding derivatives", isCorrect: false },
+        { text: "d/dx[f(g(x))] = f'(g(x)) · g'(x) — derivative of composite functions", isCorrect: true },
+        { text: "Multiplying two derivatives", isCorrect: false },
+        { text: "A rule for integration", isCorrect: false },
+      ],
+      explanation: "Chain rule: if y = f(u) and u = g(x), then dy/dx = (dy/du)(du/dx). Key in backpropagation.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is a spanning tree of a graph?",
+      options: [
+        { text: "The longest path in a graph", isCorrect: false },
+        { text: "A subgraph containing all vertices with minimum edges (V-1) and no cycles", isCorrect: true },
+        { text: "A tree with maximum weight", isCorrect: false },
+        { text: "A binary tree representation of a graph", isCorrect: false },
+      ],
+      explanation: "Spanning tree: connects all V vertices with V-1 edges, no cycles. MST: minimum weight spanning tree.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is Euler's formula for complex numbers?",
+      options: [
+        { text: "e^iπ = 1", isCorrect: false },
+        { text: "e^(iθ) = cos(θ) + i·sin(θ)", isCorrect: true },
+        { text: "e^i = cos(1) + sin(1)", isCorrect: false },
+        { text: "i² = 1", isCorrect: false },
+      ],
+      explanation: "Euler's formula: e^(iθ) = cos θ + i sin θ. Euler's identity: e^(iπ) + 1 = 0.",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the difference between permutation and combination?",
+      options: [
+        { text: "They are the same", isCorrect: false },
+        { text: "Permutation: order matters (nPr); Combination: order doesn't matter (nCr)", isCorrect: true },
+        { text: "Combination: order matters; Permutation: order doesn't matter", isCorrect: false },
+        { text: "Permutation only for numbers; combination for letters", isCorrect: false },
+      ],
+      explanation: "Permutation: arrangements (order matters) = n!/(n-r)!. Combination: selections = n!/(r!(n-r)!).",
+      timeLimit: 20,
+    },
+    {
+      question: "What is the gradient in multivariable calculus?",
+      options: [
+        { text: "The derivative of a single-variable function", isCorrect: false },
+        { text: "Vector of partial derivatives ∇f = (∂f/∂x, ∂f/∂y, ...) pointing in direction of steepest ascent", isCorrect: true },
+        { text: "The Hessian matrix", isCorrect: false },
+        { text: "A type of integral", isCorrect: false },
+      ],
+      explanation: "Gradient: ∇f points toward maximum increase. Negative gradient = steepest descent (used in ML).",
+      timeLimit: 25,
+    },
+    {
+      question: "What is a recurrence relation?",
+      options: [
+        { text: "A relation that repeats", isCorrect: false },
+        { text: "An equation defining a sequence where each term is defined in terms of previous terms", isCorrect: true },
+        { text: "A recursive SQL query", isCorrect: false },
+        { text: "A type of differential equation", isCorrect: false },
+      ],
+      explanation: "Recurrence: T(n) = 2T(n/2) + n defines merge sort. Solved by substitution, master theorem.",
+      timeLimit: 25,
+    },
+    {
+      question: "What does the Master Theorem solve?",
+      options: [
+        { text: "All differential equations", isCorrect: false },
+        { text: "Recurrences of form T(n) = aT(n/b) + f(n) — gives asymptotic complexity", isCorrect: true },
+        { text: "Matrix determinants", isCorrect: false },
+        { text: "Probability distributions", isCorrect: false },
+      ],
+      explanation: "Master theorem: T(n) = aT(n/b) + f(n). Compares f(n) to n^log_b(a) to determine O(T(n)).",
+      timeLimit: 30,
+    },
+  ],
+};
+
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 11. REACT.JS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  reactjs: [
+    { question: "What is the Virtual DOM in React?", options: [{ text: "A real browser DOM node", isCorrect: false },{ text: "A lightweight JS representation of the actual DOM used to optimize updates", isCorrect: true },{ text: "A server-side rendering tool", isCorrect: false },{ text: "A CSS-in-JS solution", isCorrect: false }], explanation: "Virtual DOM: React keeps an in-memory copy, diffs it with previous version, and applies minimal real DOM changes.", timeLimit: 25 },
+    { question: "What does useState() return?", options: [{ text: "Just the state value", isCorrect: false },{ text: "A tuple: [currentState, setterFunction]", isCorrect: true },{ text: "A Promise", isCorrect: false },{ text: "An object with get and set", isCorrect: false }], explanation: "const [count, setCount] = useState(0) — array destructuring of [value, setter].", timeLimit: 20 },
+    { question: "When does useEffect run by default?", options: [{ text: "Only on mount", isCorrect: false },{ text: "After every render (mount + every update)", isCorrect: true },{ text: "Only on unmount", isCorrect: false },{ text: "Before every render", isCorrect: false }], explanation: "useEffect with no dependency array runs after every render. [] = mount only. [dep] = on dep change.", timeLimit: 20 },
+    { question: "What is React Context used for?", options: [{ text: "HTTP requests", isCorrect: false },{ text: "Sharing state across the component tree without prop drilling", isCorrect: true },{ text: "CSS styling", isCorrect: false },{ text: "Server-side rendering", isCorrect: false }], explanation: "Context: createContext → Provider → useContext. Avoids passing props through every level.", timeLimit: 20 },
+    { question: "What is the purpose of the key prop in lists?", options: [{ text: "CSS styling", isCorrect: false },{ text: "Helps React identify which items changed, added, or removed for efficient re-render", isCorrect: true },{ text: "Required for accessibility", isCorrect: false },{ text: "Enables animations", isCorrect: false }], explanation: "key: stable unique identifier per list item. Use item ID, not index (index causes bugs on reorder).", timeLimit: 20 },
+    { question: "What is useCallback used for?", options: [{ text: "Making API calls", isCorrect: false },{ text: "Memoizing a function reference so it doesn't recreate on every render", isCorrect: true },{ text: "Caching DOM elements", isCorrect: false },{ text: "Creating side effects", isCorrect: false }], explanation: "useCallback(fn, [deps]): returns same function reference unless deps change. Prevents unnecessary child re-renders.", timeLimit: 25 },
+    { question: "What is React.memo()?", options: [{ text: "A hook for memoizing values", isCorrect: false },{ text: "A HOC that prevents re-render if props haven't changed", isCorrect: true },{ text: "A way to store previous state", isCorrect: false },{ text: "An alternative to useState", isCorrect: false }], explanation: "React.memo: wraps component, does shallow prop comparison. Re-renders only when props change.", timeLimit: 20 },
+    { question: "What is useMemo() used for?", options: [{ text: "Memoizing component references", isCorrect: false },{ text: "Caching expensive computed values between renders", isCorrect: true },{ text: "Storing previous state values", isCorrect: false },{ text: "Handling async operations", isCorrect: false }], explanation: "useMemo(()=>expensiveCalc(a,b), [a,b]): only recomputes when a or b changes.", timeLimit: 25 },
+    { question: "What is the difference between controlled and uncontrolled components?", options: [{ text: "No difference in practice", isCorrect: false },{ text: "Controlled: React state drives input value; Uncontrolled: DOM manages its own state via ref", isCorrect: true },{ text: "Uncontrolled uses useState; controlled uses refs", isCorrect: false },{ text: "Controlled is only for forms", isCorrect: false }], explanation: "Controlled: value={state} onChange={setState}. Uncontrolled: ref={inputRef} — read DOM directly.", timeLimit: 25 },
+    { question: "What is React Router's useNavigate()?", options: [{ text: "A component for navigation links", isCorrect: false },{ text: "A hook that returns a function to programmatically navigate", isCorrect: true },{ text: "Replaces the entire Router", isCorrect: false },{ text: "Used only for back navigation", isCorrect: false }], explanation: "const navigate = useNavigate(); navigate('/path') — programmatic navigation in React Router v6.", timeLimit: 20 },
+    { question: "What are React Hooks rules?", options: [{ text: "Can be called anywhere", isCorrect: false },{ text: "Only call hooks at top level of function components or custom hooks — not inside loops/conditions", isCorrect: true },{ text: "Hooks can only be used in class components", isCorrect: false },{ text: "Hooks cannot be used in custom hooks", isCorrect: false }], explanation: "Rules: only call at top level, only in React functions. Ensures hook call order is consistent.", timeLimit: 25 },
+    { question: "What is prop drilling?", options: [{ text: "A React performance optimization", isCorrect: false },{ text: "Passing props through multiple intermediate components that don't use them", isCorrect: true },{ text: "Deeply nesting CSS selectors", isCorrect: false },{ text: "Drilling into component state", isCorrect: false }], explanation: "Prop drilling: A→B→C→D to pass data from A to D. Solved by Context, Redux, or Zustand.", timeLimit: 20 },
+    { question: "What is useRef() used for?", options: [{ text: "Managing state", isCorrect: false },{ text: "Holding mutable values that don't trigger re-render, and accessing DOM elements", isCorrect: true },{ text: "Referencing parent components", isCorrect: false },{ text: "Caching function results", isCorrect: false }], explanation: "useRef: ref.current persists across renders without causing re-render. Also for DOM access.", timeLimit: 20 },
+    { question: "What is the React reconciliation algorithm?", options: [{ text: "A CSS algorithm", isCorrect: false },{ text: "React's process of diffing Virtual DOM trees and efficiently updating the real DOM", isCorrect: true },{ text: "A state management algorithm", isCorrect: false },{ text: "A server rendering process", isCorrect: false }], explanation: "Reconciliation: React diffs old vs new virtual DOM, computes minimal changes, updates real DOM.", timeLimit: 25 },
+    { question: "What is a custom hook in React?", options: [{ text: "A built-in React hook with custom params", isCorrect: false },{ text: "A JavaScript function starting with 'use' that calls other hooks to reuse stateful logic", isCorrect: true },{ text: "A class component method", isCorrect: false },{ text: "An event handler", isCorrect: false }], explanation: "Custom hook: function useFetch(), useForm() — extract and reuse hook logic across components.", timeLimit: 20 },
+    { question: "What does ReactDOM.createRoot() do (React 18)?", options: [{ text: "Creates a new React component", isCorrect: false },{ text: "Creates a root rendering container enabling concurrent features in React 18", isCorrect: true },{ text: "Creates a virtual DOM root", isCorrect: false },{ text: "Replaces ReactDOM.render() with no difference", isCorrect: false }], explanation: "createRoot: React 18's entry point enabling concurrent mode, automatic batching, transitions.", timeLimit: 25 },
+    { question: "What is code splitting in React?", options: [{ text: "Splitting CSS files", isCorrect: false },{ text: "Loading parts of the app on demand using React.lazy() and Suspense", isCorrect: true },{ text: "Splitting state into multiple useState calls", isCorrect: false },{ text: "Dividing a component into smaller ones", isCorrect: false }], explanation: "Code splitting: React.lazy(()=>import('./Page')) + <Suspense> = dynamic import, smaller initial bundle.", timeLimit: 25 },
+    { question: "What is the Flux architecture pattern?", options: [{ text: "A CSS framework", isCorrect: false },{ text: "Unidirectional data flow: Action → Dispatcher → Store → View", isCorrect: true },{ text: "A bidirectional data binding pattern", isCorrect: false },{ text: "A server-side rendering pattern", isCorrect: false }], explanation: "Flux: Facebook's pattern inspiring Redux. Data flows one way: Actions dispatch to Stores, Views update.", timeLimit: 25 },
+    { question: "What is React.StrictMode?", options: [{ text: "Enforces TypeScript types", isCorrect: false },{ text: "Development tool that highlights potential problems by double-invoking lifecycle methods", isCorrect: true },{ text: "Prevents console errors", isCorrect: false },{ text: "Enforces linting rules", isCorrect: false }], explanation: "StrictMode: dev-only wrapper that double-invokes renders/effects to detect side effects and deprecated APIs.", timeLimit: 20 },
+    { question: "What is the difference between useEffect and useLayoutEffect?", options: [{ text: "They are identical", isCorrect: false },{ text: "useEffect runs asynchronously after paint; useLayoutEffect runs synchronously after DOM mutations before paint", isCorrect: true },{ text: "useLayoutEffect is deprecated", isCorrect: false },{ text: "useEffect runs before render", isCorrect: false }], explanation: "useLayoutEffect: fires before browser paint — use for DOM measurements. useEffect: after paint — use for most effects.", timeLimit: 25 },
+    { question: "What is an Error Boundary in React?", options: [{ text: "A try-catch for all JS errors", isCorrect: false },{ text: "A class component that catches rendering errors in child components and shows fallback UI", isCorrect: true },{ text: "A hook for error handling", isCorrect: false },{ text: "A TypeScript feature", isCorrect: false }], explanation: "Error Boundary: class component with componentDidCatch and getDerivedStateFromError. Only catches render errors.", timeLimit: 25 },
+    { question: "What is the purpose of React Suspense?", options: [{ text: "Pausing all animations", isCorrect: false },{ text: "Displaying fallback UI while waiting for lazy-loaded components or async data", isCorrect: true },{ text: "Handling network errors", isCorrect: false },{ text: "Pausing re-renders", isCorrect: false }], explanation: "Suspense: <Suspense fallback={<Spinner/>}> wraps lazy/async components showing fallback during load.", timeLimit: 20 },
+    { question: "What is state batching in React 18?", options: [{ text: "Combining multiple state variables into one", isCorrect: false },{ text: "React grouping multiple setState calls into one re-render for performance", isCorrect: true },{ text: "Batch processing of API requests", isCorrect: false },{ text: "A form state management pattern", isCorrect: false }], explanation: "React 18 automatic batching: multiple setState in async/setTimeout/promises all batched into one render.", timeLimit: 25 },
+    { question: "What is a Higher Order Component (HOC)?", options: [{ text: "A component that renders above others in the tree", isCorrect: false },{ text: "A function that takes a component and returns a new enhanced component", isCorrect: true },{ text: "A class component with more features", isCorrect: false },{ text: "A component with high priority rendering", isCorrect: false }], explanation: "HOC: withAuth(Component) pattern — wraps component to inject props/behavior. Used in Redux connect().", timeLimit: 25 },
+    { question: "What is the useReducer hook?", options: [{ text: "A simplified useState", isCorrect: false },{ text: "Alternative to useState for complex state logic — (state, action) => newState pattern", isCorrect: true },{ text: "A hook that reduces array state", isCorrect: false },{ text: "Used only with Redux", isCorrect: false }], explanation: "useReducer: const [state, dispatch] = useReducer(reducer, initialState). Ideal for complex state transitions.", timeLimit: 25 },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 12. NODE.JS & EXPRESS
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  nodejs: [
+    { question: "What is the Node.js event loop?", options: [{ text: "A for loop for DOM events", isCorrect: false },{ text: "A mechanism handling async callbacks by monitoring the call stack and task/microtask queues", isCorrect: true },{ text: "A WebSocket server loop", isCorrect: false },{ text: "A database polling loop", isCorrect: false }], explanation: "Event loop: call stack → microtasks (Promises) → macrotasks (setTimeout, I/O). Enables non-blocking I/O.", timeLimit: 25 },
+    { question: "What is the difference between process.nextTick() and setImmediate()?", options: [{ text: "They are the same", isCorrect: false },{ text: "process.nextTick fires before I/O events; setImmediate fires in the check phase after I/O", isCorrect: true },{ text: "setImmediate is faster", isCorrect: false },{ text: "process.nextTick is deprecated", isCorrect: false }], explanation: "nextTick: end of current operation, before event loop continues. setImmediate: after I/O events in check phase.", timeLimit: 30 },
+    { question: "What is middleware in Express?", options: [{ text: "Database connection logic", isCorrect: false },{ text: "Functions with (req, res, next) that execute in the request-response cycle", isCorrect: true },{ text: "A type of route handler", isCorrect: false },{ text: "CSS processing functions", isCorrect: false }], explanation: "Middleware: runs between request and response. Used for auth, logging, parsing, error handling.", timeLimit: 20 },
+    { question: "What is the Node.js cluster module?", options: [{ text: "A database clustering tool", isCorrect: false },{ text: "Creates child processes (workers) sharing the same server port to utilize multi-core CPUs", isCorrect: true },{ text: "A load balancer", isCorrect: false },{ text: "A caching module", isCorrect: false }], explanation: "cluster.fork() creates worker processes. Master distributes connections. Bypasses GIL-like single-thread limitation.", timeLimit: 25 },
+    { question: "What is the purpose of package-lock.json?", options: [{ text: "Locks the npm version", isCorrect: false },{ text: "Records exact versions of all dependencies for reproducible installs", isCorrect: true },{ text: "Prevents package updates", isCorrect: false },{ text: "Locks write access to package.json", isCorrect: false }], explanation: "package-lock.json: exact dependency tree snapshot. Ensures same versions on all machines/CI.", timeLimit: 20 },
+    { question: "What is stream in Node.js?", options: [{ text: "A live data feed from an API", isCorrect: false },{ text: "Objects for reading/writing data in chunks rather than all at once — memory efficient", isCorrect: true },{ text: "A type of Promise", isCorrect: false },{ text: "A WebSocket connection", isCorrect: false }], explanation: "Streams: Readable, Writable, Duplex, Transform. Great for large files — pipe(readStream, writeStream).", timeLimit: 25 },
+    { question: "What is the difference between require() and import?", options: [{ text: "They are identical", isCorrect: false },{ text: "require(): CommonJS, runtime loading, dynamic; import: ES Module, static, tree-shakeable", isCorrect: true },{ text: "import is older than require", isCorrect: false },{ text: "require() only works in browsers", isCorrect: false }], explanation: "require: CJS, synchronous, dynamic. import/export: ESM, static analysis, tree-shaking, async capable.", timeLimit: 25 },
+    { question: "What is Express Router?", options: [{ text: "A URL parsing library", isCorrect: false },{ text: "A mini-app that handles routes and middleware — organizes routes into separate files", isCorrect: true },{ text: "A client-side router", isCorrect: false },{ text: "A load balancer for Express", isCorrect: false }], explanation: "express.Router(): mount sub-routers at paths. Keeps routes modular: app.use('/api/users', userRouter).", timeLimit: 20 },
+    { question: "What is the purpose of .env files?", options: [{ text: "To store environment-specific configuration and secrets outside of code", isCorrect: true },{ text: "To configure editor settings", isCorrect: false },{ text: "Node.js version configuration", isCorrect: false },{ text: "Package installation scripts", isCorrect: false }], explanation: ".env: PORT=5000, DB_URI=..., JWT_SECRET=... — loaded via dotenv. Never commit to git.", timeLimit: 20 },
+    { question: "What is JWT (JSON Web Token)?", options: [{ text: "A database query format", isCorrect: false },{ text: "A compact, self-contained token for securely transmitting info as JSON — header.payload.signature", isCorrect: true },{ text: "A JavaScript testing tool", isCorrect: false },{ text: "A JSON compression algorithm", isCorrect: false }], explanation: "JWT: header(algo) + payload(claims) + signature. Stateless auth — server verifies without session storage.", timeLimit: 25 },
+    { question: "What is rate limiting in Express?", options: [{ text: "Limiting server memory usage", isCorrect: false },{ text: "Restricting number of requests from a client within a time window to prevent abuse", isCorrect: true },{ text: "Limiting database query rate", isCorrect: false },{ text: "A CPU throttling technique", isCorrect: false }], explanation: "Rate limiting: express-rate-limit middleware. Prevents DDoS, brute force. 100 req/15min per IP.", timeLimit: 20 },
+    { question: "What is CORS and how is it handled in Express?", options: [{ text: "A security encryption method", isCorrect: false },{ text: "Cross-Origin Resource Sharing — handled via cors middleware to allow/restrict cross-origin requests", isCorrect: true },{ text: "A caching policy", isCorrect: false },{ text: "Content compression", isCorrect: false }], explanation: "CORS: browsers block cross-origin requests by default. cors() middleware sets Access-Control-Allow-Origin headers.", timeLimit: 20 },
+    { question: "What is the difference between app.use() and app.get() in Express?", options: [{ text: "They are identical", isCorrect: false },{ text: "app.use(): matches all HTTP methods and mounts middleware; app.get(): matches only GET requests", isCorrect: true },{ text: "app.get() is for middleware only", isCorrect: false },{ text: "app.use() only handles errors", isCorrect: false }], explanation: "app.use: all methods, prefix match. app.get/post/put/delete: method-specific, exact path match.", timeLimit: 20 },
+    { question: "What is the Node.js Buffer?", options: [{ text: "A temporary variable storage", isCorrect: false },{ text: "A fixed-size chunk of memory outside V8 heap for handling binary data", isCorrect: true },{ text: "A network buffer", isCorrect: false },{ text: "An async queue", isCorrect: false }], explanation: "Buffer: raw binary data (images, files, streams). Buffer.from('hello', 'utf-8'), Buffer.alloc(size).", timeLimit: 25 },
+    { question: "What is pm2 used for in Node.js?", options: [{ text: "Package management", isCorrect: false },{ text: "Production process manager — keeps apps running, auto-restart, clustering, logging", isCorrect: true },{ text: "A testing framework", isCorrect: false },{ text: "A code bundler", isCorrect: false }], explanation: "pm2: pm2 start app.js, pm2 cluster, pm2 logs, auto-restart on crash. Production-grade process manager.", timeLimit: 20 },
+    { question: "What is the purpose of helmet.js in Express?", options: [{ text: "Input validation", isCorrect: false },{ text: "Sets various HTTP security headers to protect against common web vulnerabilities", isCorrect: true },{ text: "SSL certificate management", isCorrect: false },{ text: "Password hashing", isCorrect: false }], explanation: "helmet(): sets X-Frame-Options, X-XSS-Protection, Content-Security-Policy and other security headers.", timeLimit: 20 },
+    { question: "What is async/await error handling best practice in Node.js?", options: [{ text: "Don't handle errors", isCorrect: false },{ text: "Wrap in try-catch or use .catch() on the async function call", isCorrect: true },{ text: "Use process.on('uncaughtException') only", isCorrect: false },{ text: "Errors auto-handle in async functions", isCorrect: false }], explanation: "try-catch inside async functions or express-async-errors to forward errors to error middleware.", timeLimit: 20 },
+    { question: "What is WebSocket and how does it differ from HTTP?", options: [{ text: "WebSocket is HTTP/3", isCorrect: false },{ text: "WebSocket: persistent bidirectional connection; HTTP: request-response, new connection each time", isCorrect: true },{ text: "HTTP supports bidirectional; WebSocket doesn't", isCorrect: false },{ text: "They are the same protocol", isCorrect: false }], explanation: "WebSocket: full-duplex, persistent TCP connection. Used for real-time features: chat, live updates, gaming.", timeLimit: 25 },
+    { question: "What is dependency injection in Node.js?", options: [{ text: "npm package installation", isCorrect: false },{ text: "Passing dependencies as parameters rather than creating them inside — improves testability", isCorrect: true },{ text: "Injecting malicious code", isCorrect: false },{ text: "A webpack plugin", isCorrect: false }], explanation: "DI: function(db, logger) vs hardcoded require('./db'). Makes testing easy with mock dependencies.", timeLimit: 25 },
+    { question: "What is the difference between synchronous and asynchronous file reading in Node.js?", options: [{ text: "No performance difference", isCorrect: false },{ text: "fs.readFileSync blocks the event loop; fs.readFile uses callback and is non-blocking", isCorrect: true },{ text: "readFileSync is async", isCorrect: false },{ text: "readFile is only for small files", isCorrect: false }], explanation: "fs.readFile(path, callback): async, non-blocking. fs.readFileSync: blocks — avoid in production servers.", timeLimit: 20 },
+    { question: "What is Mongoose populate()?", options: [{ text: "Fills database with sample data", isCorrect: false },{ text: "Replaces ObjectId references with actual documents from referenced collections", isCorrect: true },{ text: "Creates all documents in a collection", isCorrect: false },{ text: "Populates missing fields with defaults", isCorrect: false }], explanation: "populate('userId'): replaces {userId: ObjectId} with the full user document. Like a SQL JOIN.", timeLimit: 20 },
+    { question: "What is load balancing in Node.js applications?", options: [{ text: "Optimizing CPU usage", isCorrect: false },{ text: "Distributing incoming requests across multiple server instances", isCorrect: true },{ text: "Balancing memory allocation", isCorrect: false },{ text: "Managing database connections", isCorrect: false }], explanation: "Load balancing: Nginx/HAProxy distributes traffic across Node.js instances. Enables horizontal scaling.", timeLimit: 20 },
+    { question: "What is microservices architecture vs monolith?", options: [{ text: "Microservices is always better", isCorrect: false },{ text: "Monolith: single deployable unit; Microservices: small independent services communicating via APIs", isCorrect: true },{ text: "Monolith has microservices inside", isCorrect: false },{ text: "They are the same architecture", isCorrect: false }], explanation: "Microservices: independent deployment, scale per service, tech diversity, but added complexity (network, orchestration).", timeLimit: 25 },
+    { question: "What is caching in Node.js and what tools are used?", options: [{ text: "Storing code in memory", isCorrect: false },{ text: "Storing expensive operation results for fast retrieval — Redis, in-memory, CDN", isCorrect: true },{ text: "Browser caching only", isCorrect: false },{ text: "npm package caching", isCorrect: false }], explanation: "Caching layers: Redis (distributed), node-cache (in-process), HTTP caching headers, CDN edge caches.", timeLimit: 20 },
+    { question: "What is the purpose of Morgan in Express?", options: [{ text: "Authentication middleware", isCorrect: false },{ text: "HTTP request logger middleware — logs method, URL, status, response time", isCorrect: true },{ text: "A template engine", isCorrect: false },{ text: "Database ORM", isCorrect: false }], explanation: "Morgan: app.use(morgan('dev')) logs: GET /api/users 200 15ms. Essential for debugging and monitoring.", timeLimit: 15 },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 13. TYPESCRIPT
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  typescript: [
+    { question: "What is TypeScript?", options: [{ text: "A new programming language unrelated to JavaScript", isCorrect: false },{ text: "A statically typed superset of JavaScript that compiles to plain JavaScript", isCorrect: true },{ text: "A JavaScript runtime", isCorrect: false },{ text: "A type of JSX", isCorrect: false }], explanation: "TypeScript = JavaScript + static types. Catches errors at compile time. Compiles to JS with tsc.", timeLimit: 15 },
+    { question: "What is the difference between interface and type in TypeScript?", options: [{ text: "They are identical", isCorrect: false },{ text: "Interface: extendable, declaration merging; type: can be union/intersection, more flexible", isCorrect: true },{ text: "type is newer and replaces interface", isCorrect: false },{ text: "interface is for classes only", isCorrect: false }], explanation: "interface: best for object shapes, extendable, mergeable. type: unions, intersections, primitives, tuples.", timeLimit: 25 },
+    { question: "What is a union type in TypeScript?", options: [{ text: "A type that combines two interfaces", isCorrect: false },{ text: "A type that can be one of several types: string | number | boolean", isCorrect: true },{ text: "A union of two arrays", isCorrect: false },{ text: "A type for database unions", isCorrect: false }], explanation: "Union: let id: string | number. Value can be any one of the listed types.", timeLimit: 20 },
+    { question: "What is the any type in TypeScript and why avoid it?", options: [{ text: "A safe catch-all type", isCorrect: false },{ text: "Disables type checking — defeats TypeScript's purpose, use unknown instead", isCorrect: true },{ text: "Required for third-party libraries", isCorrect: false },{ text: "The default type for all variables", isCorrect: false }], explanation: "any: opt-out of type checking. Prefer unknown (requires type check before use) or proper types.", timeLimit: 25 },
+    { question: "What are generics in TypeScript?", options: [{ text: "Generic error messages", isCorrect: false },{ text: "Type variables allowing functions/classes to work with multiple types while maintaining type safety", isCorrect: true },{ text: "Default type values", isCorrect: false },{ text: "A way to import types", isCorrect: false }], explanation: "function identity<T>(arg: T): T — works with any type, but T is tracked. Array<T>, Promise<T>.", timeLimit: 25 },
+    { question: "What is the readonly modifier?", options: [{ text: "Makes a file read-only", isCorrect: false },{ text: "Prevents a property from being modified after initialization", isCorrect: true },{ text: "Makes a variable const", isCorrect: false },{ text: "Marks deprecated properties", isCorrect: false }], explanation: "readonly id: number — property can be set in constructor but not modified afterward.", timeLimit: 20 },
+    { question: "What is type narrowing in TypeScript?", options: [{ text: "Reducing the number of types in a union", isCorrect: false },{ text: "Refining a broader type to a more specific type using type guards (typeof, instanceof, in)", isCorrect: true },{ text: "Converting types to string", isCorrect: false },{ text: "Removing unused types", isCorrect: false }], explanation: "Narrowing: if(typeof x === 'string') — inside block, TypeScript knows x is string.", timeLimit: 25 },
+    { question: "What is a tuple in TypeScript?", options: [{ text: "An ordered array with fixed types at each position", isCorrect: true },{ text: "A two-element array", isCorrect: false },{ text: "A named pair of values", isCorrect: false },{ text: "A dictionary type", isCorrect: false }], explanation: "Tuple: let pair: [string, number] = ['age', 25]. Fixed length, specific type per position.", timeLimit: 20 },
+    { question: "What is the keyof operator?", options: [{ text: "Gets keys of an object at runtime", isCorrect: false },{ text: "Creates a union type of all keys of a type: keyof User = 'name' | 'email' | 'age'", isCorrect: true },{ text: "A loop over object keys", isCorrect: false },{ text: "Extracts keys from a Map", isCorrect: false }], explanation: "keyof T: type-level operator producing union of T's property keys. Used in mapped types.", timeLimit: 25 },
+    { question: "What are decorators in TypeScript?", options: [{ text: "CSS styling functions", isCorrect: false },{ text: "Special declarations (@) that attach metadata or modify classes, methods, properties", isCorrect: true },{ text: "Comment annotations", isCorrect: false },{ text: "Type assertion syntax", isCorrect: false }], explanation: "@Component, @Injectable, @Column — used in Angular, NestJS, TypeORM. Experimental, requires tsconfig flag.", timeLimit: 25 },
+    { question: "What is strict mode in TypeScript tsconfig?", options: [{ text: "Enforces semicolons", isCorrect: false },{ text: "Enables all strict type-checking options: strictNullChecks, noImplicitAny, strictFunctionTypes etc.", isCorrect: true },{ text: "Makes code run in strict JS mode", isCorrect: false },{ text: "Prevents console.log usage", isCorrect: false }], explanation: "strict: true enables the strictest type checking. Highly recommended for catching most bugs.", timeLimit: 20 },
+    { question: "What is the Partial<T> utility type?", options: [{ text: "A partially filled generic", isCorrect: false },{ text: "Makes all properties of type T optional: Partial<User> makes name?, email? etc.", isCorrect: true },{ text: "Gets a partial intersection", isCorrect: false },{ text: "Removes some properties from T", isCorrect: false }], explanation: "Partial<T>: all properties become optional. Useful for update functions where not all fields need to be provided.", timeLimit: 20 },
+    { question: "What is the difference between as and type assertion?", options: [{ text: "They are different syntax", isCorrect: false },{ text: "Both are type assertions — telling compiler to treat value as a specific type (no runtime effect)", isCorrect: true },{ text: "as is runtime conversion", isCorrect: false },{ text: "Type assertions validate at runtime", isCorrect: false }], explanation: "value as string or <string>value: compiler override. No runtime validation. Use carefully.", timeLimit: 25 },
+    { question: "What is an enum in TypeScript?", options: [{ text: "An enumerable array", isCorrect: false },{ text: "A set of named constants — numeric or string", isCorrect: true },{ text: "A list of types", isCorrect: false },{ text: "A readonly object", isCorrect: false }], explanation: "enum Direction { UP, DOWN } — numeric by default. String enums: { UP = 'UP' }. Compile to JS objects.", timeLimit: 20 },
+    { question: "What is module augmentation in TypeScript?", options: [{ text: "Adding more imports to a file", isCorrect: false },{ text: "Extending existing module declarations to add new types/members", isCorrect: true },{ text: "Compiling multiple modules together", isCorrect: false },{ text: "Creating a module alias", isCorrect: false }], explanation: "Module augmentation: declare module 'express' { interface Request { user?: User } } — extends existing types.", timeLimit: 30 },
+    { question: "What is the never type?", options: [{ text: "A type that is never used", isCorrect: false },{ text: "A type for values that never occur — function that always throws or has infinite loop", isCorrect: true },{ text: "An optional type", isCorrect: false },{ text: "A deprecated type", isCorrect: false }], explanation: "never: unreachable code. function error(msg): never { throw Error(msg) }. Bottom of type hierarchy.", timeLimit: 25 },
+    { question: "What are mapped types in TypeScript?", options: [{ text: "Types from a Map data structure", isCorrect: false },{ text: "Types created by transforming every property of an existing type: { [K in keyof T]: ... }", isCorrect: true },{ text: "Array type mappings", isCorrect: false },{ text: "Function type transformations", isCorrect: false }], explanation: "Mapped type: { [K in keyof T]: T[K] extends string ? 'yes' : 'no' }. Basis of Partial, Required, Readonly.", timeLimit: 30 },
+    { question: "What is declaration merging?", options: [{ text: "Merging two TS files", isCorrect: false },{ text: "TypeScript's ability to merge multiple declarations of the same interface/namespace", isCorrect: true },{ text: "Combining type assertions", isCorrect: false },{ text: "Merging import statements", isCorrect: false }], explanation: "Declaration merging: declare interface A { x: number } twice → merged as { x: number, y: string }.", timeLimit: 25 },
+    { question: "What is the infer keyword in TypeScript?", options: [{ text: "Automatic type inference", isCorrect: false },{ text: "Extracts a type from within a conditional type: T extends Promise<infer U> ? U : never", isCorrect: true },{ text: "Imports types automatically", isCorrect: false },{ text: "Infers return types only", isCorrect: false }], explanation: "infer: within conditional types, captures a type. ReturnType<T> = T extends (...args:any)=>infer R ? R : never.", timeLimit: 30 },
+    { question: "What is the difference between null and undefined in TypeScript with strictNullChecks?", options: [{ text: "They are the same", isCorrect: false },{ text: "With strictNullChecks, null and undefined are distinct types not assignable to other types without explicit union", isCorrect: true },{ text: "undefined is not allowed in TypeScript", isCorrect: false },{ text: "null is automatically converted to undefined", isCorrect: false }], explanation: "strictNullChecks: string doesn't include null/undefined. Must declare string | null explicitly.", timeLimit: 25 },
+    { question: "What is a discriminated union?", options: [{ text: "A union that discriminates bad types", isCorrect: false },{ text: "A union of types sharing a common literal property used for type narrowing", isCorrect: true },{ text: "An excluded union", isCorrect: false },{ text: "A union with only two types", isCorrect: false }], explanation: "Discriminated union: type Shape = {kind:'circle',r:number}|{kind:'square',side:number}. kind is the discriminant.", timeLimit: 25 },
+    { question: "What is the Required<T> utility type?", options: [{ text: "Makes some properties required", isCorrect: false },{ text: "Makes all properties of T required (opposite of Partial<T>)", isCorrect: true },{ text: "A runtime validation type", isCorrect: false },{ text: "Marks a type as required for import", isCorrect: false }], explanation: "Required<T>: all optional properties become required. Required<Partial<User>> === User.", timeLimit: 20 },
+    { question: "What is tsconfig.json?", options: [{ text: "npm configuration for TypeScript", isCorrect: false },{ text: "TypeScript compiler configuration: target, module, strict, paths, include/exclude", isCorrect: true },{ text: "Type definition file", isCorrect: false },{ text: "TypeScript linting rules", isCorrect: false }], explanation: "tsconfig.json: target (ES2020), module (commonjs/esnext), strict, rootDir, outDir, paths for aliases.", timeLimit: 20 },
+    { question: "What are .d.ts files?", options: [{ text: "Compiled TypeScript files", isCorrect: false },{ text: "Type declaration files — provide type information for JS libraries without TS source", isCorrect: true },{ text: "Data type definition files", isCorrect: false },{ text: "Database schema files", isCorrect: false }], explanation: ".d.ts: @types/lodash, @types/node — declaration files let TypeScript type-check JS libraries.", timeLimit: 20 },
+    { question: "What is the Pick<T, K> utility type?", options: [{ text: "Randomly picks a type", isCorrect: false },{ text: "Creates a type with only the specified properties from T", isCorrect: true },{ text: "Picks the best matching type", isCorrect: false },{ text: "Selects array elements by type", isCorrect: false }], explanation: "Pick<User, 'name'|'email'>: new type with only name and email from User. Opposite is Omit<T,K>.", timeLimit: 20 },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 14. GIT & VERSION CONTROL
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  git: [
+    { question: "What is the difference between git merge and git rebase?", options: [{ text: "They are identical", isCorrect: false },{ text: "merge: preserves history with a merge commit; rebase: rewrites commits onto another branch (linear history)", isCorrect: true },{ text: "rebase preserves history; merge rewrites", isCorrect: false },{ text: "merge is for local; rebase for remote", isCorrect: false }], explanation: "merge: safe, preserves context. rebase: cleaner linear history but rewrites commits — never rebase public branches.", timeLimit: 25 },
+    { question: "What does git stash do?", options: [{ text: "Deletes uncommitted changes", isCorrect: false },{ text: "Temporarily saves uncommitted changes so you can work on something else", isCorrect: true },{ text: "Creates a new branch", isCorrect: false },{ text: "Pushes to a temporary remote", isCorrect: false }], explanation: "git stash: saves working directory + index. git stash pop: restores them. Great for context switching.", timeLimit: 20 },
+    { question: "What is a Git conflict and how to resolve it?", options: [{ text: "A Git bug", isCorrect: false },{ text: "When two branches modify the same part of a file — resolve by editing conflict markers and committing", isCorrect: true },{ text: "A network error during push", isCorrect: false },{ text: "When .gitignore blocks a file", isCorrect: false }], explanation: "Conflicts: <<<<<<< HEAD ... ======= ... >>>>>>> branch. Edit to desired state, git add, git commit.", timeLimit: 25 },
+    { question: "What is git cherry-pick?", options: [{ text: "Selectively choosing files to commit", isCorrect: false },{ text: "Applies a specific commit from one branch onto another", isCorrect: true },{ text: "Choosing the best merge strategy", isCorrect: false },{ text: "Filtering commits by author", isCorrect: false }], explanation: "git cherry-pick abc123: applies that commit to current branch. Useful for backporting fixes.", timeLimit: 20 },
+    { question: "What is the difference between git fetch and git pull?", options: [{ text: "They are the same", isCorrect: false },{ text: "fetch: downloads remote changes without merging; pull: fetch + merge (or rebase)", isCorrect: true },{ text: "pull only downloads; fetch merges", isCorrect: false },{ text: "fetch is for tags; pull is for branches", isCorrect: false }], explanation: "git fetch: safe, just updates remote refs. git pull = git fetch + git merge (or rebase with --rebase).", timeLimit: 20 },
+    { question: "What is a Git tag?", options: [{ text: "A label on a file", isCorrect: false },{ text: "A named pointer to a specific commit — used to mark release versions", isCorrect: true },{ text: "A type of branch", isCorrect: false },{ text: "A commit message annotation", isCorrect: false }], explanation: "git tag v1.0.0 abc123: marks that commit permanently. git push --tags pushes tags to remote.", timeLimit: 20 },
+    { question: "What is the Git staging area (index)?", options: [{ text: "The remote repository", isCorrect: false },{ text: "An intermediate area between working directory and repository where changes are prepared for commit", isCorrect: true },{ text: "The .git folder", isCorrect: false },{ text: "A temporary branch", isCorrect: false }], explanation: "Staging: git add adds to index. git commit captures what's staged. Allows partial commits.", timeLimit: 20 },
+    { question: "What does git reset --hard do?", options: [{ text: "Resets only staged files", isCorrect: false },{ text: "Moves HEAD and discards all changes in staging and working directory — destructive", isCorrect: true },{ text: "Resets remote tracking", isCorrect: false },{ text: "Creates a hard-coded commit", isCorrect: false }], explanation: "git reset --hard HEAD~1: undo last commit and discard all its changes. Cannot be undone easily.", timeLimit: 25 },
+    { question: "What is a pull request (PR)?", options: [{ text: "A request to pull from remote", isCorrect: false },{ text: "A proposal to merge a branch — enables code review before merging into main", isCorrect: true },{ text: "A git pull command variant", isCorrect: false },{ text: "A request for read access", isCorrect: false }], explanation: "PR: GitHub/GitLab feature. Submits branch for review, discussion, CI checks before merge.", timeLimit: 15 },
+    { question: "What is git bisect?", options: [{ text: "A tool to split a commit", isCorrect: false },{ text: "Binary search through commits to find which commit introduced a bug", isCorrect: true },{ text: "A merge strategy", isCorrect: false },{ text: "A branch comparison tool", isCorrect: false }], explanation: "git bisect start/good/bad: bisects commit history to find regression. O(log n) commit checks.", timeLimit: 25 },
+    { question: "What is .gitignore?", options: [{ text: "A file Git ignores", isCorrect: false },{ text: "A file listing patterns of files/directories that Git should not track", isCorrect: true },{ text: "Git's configuration file", isCorrect: false },{ text: "A list of ignored users", isCorrect: false }], explanation: ".gitignore: node_modules/, .env, *.log — prevents accidentally committing secrets or build artifacts.", timeLimit: 15 },
+    { question: "What is a Git hook?", options: [{ text: "A fishing metaphor for Git", isCorrect: false },{ text: "Scripts triggered automatically at specific Git lifecycle events (pre-commit, pre-push, etc.)", isCorrect: true },{ text: "A webhook for remote triggers", isCorrect: false },{ text: "A hook for CI/CD pipelines", isCorrect: false }], explanation: "Hooks: .git/hooks/pre-commit — run tests/lint before commit. Husky makes them easy to configure.", timeLimit: 20 },
+    { question: "What is git revert vs git reset?", options: [{ text: "They are the same", isCorrect: false },{ text: "revert: creates new commit undoing changes (safe for shared history); reset: moves HEAD (rewrites history)", isCorrect: true },{ text: "reset is safe; revert rewrites history", isCorrect: false },{ text: "revert only works on the last commit", isCorrect: false }], explanation: "revert: adds inverse commit — safe for pushed history. reset: dangerous on pushed code (rewrites).", timeLimit: 25 },
+    { question: "What is the difference between origin and upstream in Git?", options: [{ text: "They are the same remote", isCorrect: false },{ text: "origin: your fork/personal remote; upstream: original source repository you forked from", isCorrect: true },{ text: "upstream is for local; origin for remote", isCorrect: false },{ text: "origin is read-only", isCorrect: false }], explanation: "Fork workflow: origin=your fork, upstream=original. git fetch upstream to sync with original.", timeLimit: 20 },
+    { question: "What is squashing commits?", options: [{ text: "Deleting commits", isCorrect: false },{ text: "Combining multiple commits into one for cleaner history", isCorrect: true },{ text: "Compressing commit messages", isCorrect: false },{ text: "Reverting multiple commits at once", isCorrect: false }], explanation: "Squash: git rebase -i HEAD~3, mark commits as squash. Merges them into one clean commit.", timeLimit: 20 },
+    { question: "What is a detached HEAD state?", options: [{ text: "A corrupted repository", isCorrect: false },{ text: "When HEAD points directly to a commit rather than a branch name", isCorrect: true },{ text: "A merge conflict state", isCorrect: false },{ text: "When HEAD is deleted", isCorrect: false }], explanation: "Detached HEAD: git checkout abc123. HEAD points to commit, not branch. New commits won't be on any branch.", timeLimit: 25 },
+    { question: "What is git log --oneline used for?", options: [{ text: "Showing only one commit", isCorrect: false },{ text: "Displaying commit history in compact one-line format: hash + message", isCorrect: true },{ text: "Filtering logs by author", isCorrect: false },{ text: "Showing only the latest commit", isCorrect: false }], explanation: "git log --oneline: abc1234 Add login feature. Clean overview of project history.", timeLimit: 15 },
+    { question: "What is the Git flow branching strategy?", options: [{ text: "Always commit to main directly", isCorrect: false },{ text: "A branching model with main, develop, feature, release, hotfix branches", isCorrect: true },{ text: "Using only two branches", isCorrect: false },{ text: "A linear commit history strategy", isCorrect: false }], explanation: "Git Flow: main (production), develop, feature/*, release/*, hotfix/*. Good for versioned releases.", timeLimit: 20 },
+    { question: "What is a shallow clone in Git?", options: [{ text: "A broken clone", isCorrect: false },{ text: "git clone --depth=1: clones only recent commits, not full history — faster for CI/CD", isCorrect: true },{ text: "Cloning only one branch", isCorrect: false },{ text: "A local clone without remote", isCorrect: false }], explanation: "Shallow clone: --depth=1 skips history. Faster clone for CI pipelines. git fetch --unshallow to get full history.", timeLimit: 20 },
+    { question: "What is git diff used for?", options: [{ text: "Finding different branches", isCorrect: false },{ text: "Showing differences between working tree, staging area, or commits", isCorrect: true },{ text: "Comparing two repositories", isCorrect: false },{ text: "Showing commit statistics", isCorrect: false }], explanation: "git diff: unstaged changes. git diff --staged: staged vs last commit. git diff main..feature: branch diff.", timeLimit: 15 },
+    { question: "What is a monorepo in Git?", options: [{ text: "A single-file repository", isCorrect: false },{ text: "A single repository containing multiple projects/packages", isCorrect: true },{ text: "A repository with one branch", isCorrect: false },{ text: "A repository with no history", isCorrect: false }], explanation: "Monorepo: Google, Meta, Nx, Turborepo style. Multiple packages in one repo — shared tooling, atomic commits.", timeLimit: 20 },
+    { question: "What does git blame do?", options: [{ text: "Finds buggy commits automatically", isCorrect: false },{ text: "Shows who last modified each line of a file and in which commit", isCorrect: true },{ text: "Blames contributors for bugs", isCorrect: false },{ text: "Shows merge conflicts by author", isCorrect: false }], explanation: "git blame file.js: each line shows commit hash + author + date. Useful for understanding code history.", timeLimit: 15 },
+    { question: "What is the difference between git add . and git add -p?", options: [{ text: "They are the same", isCorrect: false },{ text: "git add .: stages all changes; git add -p: interactively select hunks to stage", isCorrect: true },{ text: "git add -p adds to previous commit", isCorrect: false },{ text: "git add . is for new files only", isCorrect: false }], explanation: "git add -p (patch): reviews each change hunk, choose y/n/s. Makes commits more granular and intentional.", timeLimit: 20 },
+    { question: "What is a Git submodule?", options: [{ text: "A mini Git repository", isCorrect: false },{ text: "A reference to another Git repository as a dependency within a parent repo", isCorrect: true },{ text: "A sub-branch", isCorrect: false },{ text: "A Git plugin", isCorrect: false }], explanation: "Submodule: .gitmodules file links external repos at specific commits. git submodule update --init.", timeLimit: 25 },
+    { question: "What is the purpose of git reflog?", options: [{ text: "Reference documentation for Git", isCorrect: false },{ text: "Records all HEAD movements — allows recovery of lost commits/branches", isCorrect: true },{ text: "Shows remote logs", isCorrect: false },{ text: "Lists all references in a repo", isCorrect: false }], explanation: "git reflog: local history of all HEAD changes including resets, rebases. Recover 'lost' commits within ~90 days.", timeLimit: 25 },
+  ],
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 15. SYSTEM DESIGN
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  systemdesign: [
+    { question: "What is horizontal vs vertical scaling?", options: [{ text: "They are the same", isCorrect: false },{ text: "Vertical: add more power to existing server; Horizontal: add more servers", isCorrect: true },{ text: "Horizontal: upgrade hardware; Vertical: add servers", isCorrect: false },{ text: "Horizontal scaling is always cheaper", isCorrect: false }], explanation: "Vertical (scale up): bigger machine, has limits. Horizontal (scale out): more machines, distributed, preferred for web.", timeLimit: 20 },
+    { question: "What is a CDN and when to use it?", options: [{ text: "Content Database Network — for database replication", isCorrect: false },{ text: "Content Delivery Network — geographically distributed servers caching static assets near users", isCorrect: true },{ text: "A cloud deployment network", isCorrect: false },{ text: "A container delivery service", isCorrect: false }], explanation: "CDN: edge servers cache JS, CSS, images. Reduces latency (serve from nearest PoP). Used by Netflix, YouTube, AWS CloudFront.", timeLimit: 20 },
+    { question: "What is a message queue and when to use it?", options: [{ text: "A database queue table", isCorrect: false },{ text: "Async communication channel between services — decouples producers and consumers", isCorrect: true },{ text: "A network packet queue", isCorrect: false },{ text: "A UI notification system", isCorrect: false }], explanation: "Message queues (RabbitMQ, Kafka, SQS): handle traffic spikes, async jobs, service decoupling.", timeLimit: 25 },
+    { question: "What is database sharding?", options: [{ text: "Encrypting database data", isCorrect: false },{ text: "Horizontal partitioning — splitting data across multiple DB instances by a shard key", isCorrect: true },{ text: "Creating database backups", isCorrect: false },{ text: "Database read replication", isCorrect: false }], explanation: "Sharding: users 1-1M on shard1, 1M-2M on shard2. Enables horizontal scaling for massive datasets.", timeLimit: 25 },
+    { question: "What is a load balancer?", options: [{ text: "A database optimization tool", isCorrect: false },{ text: "Distributes incoming traffic across multiple servers to ensure high availability and performance", isCorrect: true },{ text: "A network speed limiter", isCorrect: false },{ text: "A caching layer", isCorrect: false }], explanation: "Load balancer: Round robin, least connections, IP hash. AWS ALB/NLB, Nginx, HAProxy are common.", timeLimit: 20 },
+    { question: "What is the CAP theorem?", options: [{ text: "Cache, Access, Performance", isCorrect: false },{ text: "Consistency, Availability, Partition tolerance — distributed systems can guarantee only 2 of 3", isCorrect: true },{ text: "A database design theorem", isCorrect: false },{ text: "CPU, Analytics, Persistence", isCorrect: false }], explanation: "CAP: CA (RDBMS), CP (MongoDB, HBase), AP (Cassandra, DynamoDB). Choose based on use case.", timeLimit: 25 },
+    { question: "What is eventual consistency?", options: [{ text: "Data is always immediately consistent", isCorrect: false },{ text: "System guarantees all replicas will eventually have the same data given no new updates", isCorrect: true },{ text: "Data is never consistent", isCorrect: false },{ text: "Consistency guaranteed at specific time intervals", isCorrect: false }], explanation: "Eventual consistency: AP systems (DynamoDB, Cassandra). Trades immediate consistency for availability/partition tolerance.", timeLimit: 25 },
+    { question: "What is a cache eviction policy?", options: [{ text: "How cache is deployed", isCorrect: false },{ text: "Strategy for removing items when cache is full: LRU, LFU, FIFO, TTL-based", isCorrect: true },{ text: "Cache security policy", isCorrect: false },{ text: "Cache backup strategy", isCorrect: false }], explanation: "LRU (Least Recently Used): most common. LFU (Least Frequently Used). TTL: time-based expiry.", timeLimit: 20 },
+    { question: "What is rate limiting in system design?", options: [{ text: "Network speed throttling", isCorrect: false },{ text: "Controlling request rate per user/IP to protect services from abuse and ensure fair usage", isCorrect: true },{ text: "Limiting server resources", isCorrect: false },{ text: "Database query limits", isCorrect: false }], explanation: "Rate limiting algorithms: Token bucket, Leaky bucket, Fixed window, Sliding window. Redis is often used.", timeLimit: 20 },
+    { question: "What is a microservices architecture?", options: [{ text: "Very small servers", isCorrect: false },{ text: "Architecture where application is a collection of small, independent, loosely coupled services", isCorrect: true },{ text: "A single deployed application", isCorrect: false },{ text: "A database architecture", isCorrect: false }], explanation: "Microservices: each service independent, deployable, has its own DB. Netflix, Amazon use this at scale.", timeLimit: 20 },
+    { question: "What is a reverse proxy?", options: [{ text: "A client-side proxy", isCorrect: false },{ text: "A server that sits in front of backends, forwarding client requests — handles SSL, load balancing, caching", isCorrect: true },{ text: "A proxy for database requests", isCorrect: false },{ text: "A VPN server", isCorrect: false }], explanation: "Reverse proxy (Nginx, Traefik): hides backend topology, handles SSL termination, load balancing, caching.", timeLimit: 20 },
+    { question: "What is database replication?", options: [{ text: "Creating database backups", isCorrect: false },{ text: "Maintaining synchronized copies of data across multiple database servers for HA and read scaling", isCorrect: true },{ text: "Duplicating tables within one DB", isCorrect: false },{ text: "Database partitioning", isCorrect: false }], explanation: "Replication: primary-replica(s). Writes go to primary, reads distributed across replicas. Failover for HA.", timeLimit: 20 },
+    { question: "What is consistent hashing?", options: [{ text: "Hashing that always returns same value", isCorrect: false },{ text: "A technique minimizing key remapping when nodes are added/removed from a distributed system", isCorrect: true },{ text: "A consistent encryption method", isCorrect: false },{ text: "A database hashing strategy", isCorrect: false }], explanation: "Consistent hashing: virtual ring. Adding/removing nodes only affects neighboring keys. Used in Cassandra, Dynamo.", timeLimit: 30 },
+    { question: "What is a service mesh?", options: [{ text: "A network of microservices", isCorrect: false },{ text: "Infrastructure layer handling service-to-service communication: load balancing, auth, observability", isCorrect: true },{ text: "A mesh network topology", isCorrect: false },{ text: "A deployment pattern", isCorrect: false }], explanation: "Service mesh (Istio, Linkerd): sidecar proxies handle mTLS, circuit breaking, tracing transparently.", timeLimit: 30 },
+    { question: "What is the circuit breaker pattern?", options: [{ text: "An electrical safety pattern", isCorrect: false },{ text: "Stops calling a failing service and returns fallback to prevent cascading failures", isCorrect: true },{ text: "Breaks network circuits for security", isCorrect: false },{ text: "A database connection pattern", isCorrect: false }], explanation: "Circuit breaker: Closed→Open on failures→Half-Open to test recovery. Prevents failure cascade. Hystrix, Resilience4j.", timeLimit: 25 },
+    { question: "What is an API gateway?", options: [{ text: "A network gateway for all traffic", isCorrect: false },{ text: "Single entry point for all clients — handles routing, auth, rate limiting, protocol translation", isCorrect: true },{ text: "A firewall for APIs", isCorrect: false },{ text: "A database API proxy", isCorrect: false }], explanation: "API Gateway (Kong, AWS API GW): aggregates microservices behind one endpoint. Client→Gateway→Services.", timeLimit: 20 },
+    { question: "What is CQRS?", options: [{ text: "Cache Query Result Storage", isCorrect: false },{ text: "Command Query Responsibility Segregation — separate read and write models/data stores", isCorrect: true },{ text: "A SQL query optimization", isCorrect: false },{ text: "Content Quality Rating System", isCorrect: false }], explanation: "CQRS: Commands(writes) → write DB. Queries(reads) → optimized read DB. Scales reads and writes independently.", timeLimit: 30 },
+    { question: "What is event sourcing?", options: [{ text: "Using events as data sources", isCorrect: false },{ text: "Storing all state changes as immutable sequence of events rather than current state", isCorrect: true },{ text: "Event-driven programming only", isCorrect: false },{ text: "Logging application events", isCorrect: false }], explanation: "Event sourcing: append-only event log. Rebuild state by replaying events. Full audit trail. Used with CQRS.", timeLimit: 25 },
+    { question: "What is a bloom filter?", options: [{ text: "A UI animation filter", isCorrect: false },{ text: "A probabilistic data structure testing set membership — may have false positives, never false negatives", isCorrect: true },{ text: "A network packet filter", isCorrect: false },{ text: "A CSS visual filter", isCorrect: false }], explanation: "Bloom filter: space-efficient. 'Definitely not in set' or 'probably in set'. Used in CDNs, databases, Chrome safe browsing.", timeLimit: 30 },
+    { question: "What is the two-phase commit (2PC) protocol?", options: [{ text: "Two-factor database commit", isCorrect: false },{ text: "Distributed transaction protocol ensuring all participants commit or all rollback atomically", isCorrect: true },{ text: "Two database writes for redundancy", isCorrect: false },{ text: "Two-step data validation", isCorrect: false }], explanation: "2PC: Phase 1 (prepare — all say ready?). Phase 2 (commit or abort). Ensures distributed atomicity.", timeLimit: 25 },
+    { question: "What is a long polling vs WebSocket?", options: [{ text: "They are the same", isCorrect: false },{ text: "Long polling: client repeatedly asks server; WebSocket: persistent bidirectional connection", isCorrect: true },{ text: "WebSocket polls; long polling is persistent", isCorrect: false },{ text: "Long polling is more efficient", isCorrect: false }], explanation: "Long polling: HTTP request held open until data. WebSocket: true real-time duplex. WS better for chat, live data.", timeLimit: 20 },
+    { question: "What is a write-through vs write-back cache?", options: [{ text: "They are identical", isCorrect: false },{ text: "Write-through: writes to cache AND DB synchronously; Write-back: writes to cache, async DB write later", isCorrect: true },{ text: "Write-back writes to DB first", isCorrect: false },{ text: "Write-through is only for reads", isCorrect: false }], explanation: "Write-through: consistent, slower writes. Write-back: faster writes, risk of data loss on cache failure.", timeLimit: 25 },
+    { question: "What is a distributed lock?", options: [{ text: "A physical server lock", isCorrect: false },{ text: "A mechanism ensuring only one node/process can access a resource at a time across distributed systems", isCorrect: true },{ text: "A database row lock across networks", isCorrect: false },{ text: "A network firewall rule", isCorrect: false }], explanation: "Distributed lock: Redis SETNX/Redlock, ZooKeeper. Prevents race conditions across multiple nodes.", timeLimit: 25 },
+    { question: "What is the difference between SQL and NoSQL databases in system design?", options: [{ text: "NoSQL is always better", isCorrect: false },{ text: "SQL: ACID, structured, relations, vertical scale; NoSQL: flexible schema, horizontal scale, eventual consistency", isCorrect: true },{ text: "SQL has no schema; NoSQL has fixed schema", isCorrect: false },{ text: "They perform identically", isCorrect: false }], explanation: "SQL: strong consistency, complex queries. NoSQL: scale out, flexible, specific access patterns (document, KV, graph).", timeLimit: 20 },
+    { question: "How would you design a URL shortener (like bit.ly)?", options: [{ text: "Just use a random number", isCorrect: false },{ text: "Hash the URL → base62 encode → store mapping in DB → use CDN/cache for redirects", isCorrect: true },{ text: "Store original URLs in filename", isCorrect: false },{ text: "Use a sorted list of URLs", isCorrect: false }], explanation: "URL shortener: MD5/unique ID → base62(7chars) → DB(short:long). Cache hot URLs. Consistent hashing for scale.", timeLimit: 30 },
+  ],
+};
+
+module.exports = allQuestions;
