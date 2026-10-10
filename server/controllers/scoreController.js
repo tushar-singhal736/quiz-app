@@ -8,7 +8,7 @@ const submitScore = async (req, res, next) => {
   try {
     const { playerName, quizId, score, totalQuestions, correctAnswers, timeTaken } = req.body;
 
-    const quiz = await Quiz.findById(quizId).select("title difficulty");
+    const quiz = await Quiz.findById(quizId).select("title difficulty passingScore");
     if (!quiz) {
       return res.status(404).json({ success: false, message: "Quiz not found." });
     }
@@ -20,6 +20,7 @@ const submitScore = async (req, res, next) => {
       score,
       totalQuestions,
       correctAnswers,
+      passingScore: quiz.passingScore,
       timeTaken,
       difficulty: quiz.difficulty,
     });

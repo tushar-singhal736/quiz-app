@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <footer style={{background:"var(--surface)",borderTop:"1px solid var(--border)",marginTop:"auto"}}>
       <div style={{maxWidth:1200,margin:"0 auto",padding:"3rem 1.5rem 2rem"}}>
-        <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:"2rem",marginBottom:"2.5rem"}}>
+        <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:"2rem",marginBottom:"2.5rem"}}>
           {/* Brand */}
           <div>
             <div style={{display:"flex",alignItems:"center",gap:"0.5rem",marginBottom:"1rem"}}>
@@ -49,9 +49,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div style={{borderTop:"1px solid var(--border)",paddingTop:"1.5rem",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"0.75rem"}}>
+        <div className="footer-bottom" style={{borderTop:"1px solid var(--border)",paddingTop:"1.5rem",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"0.75rem"}}>
           <p style={{fontSize:"0.75rem",color:"var(--text4)"}}>© {new Date().getFullYear()} Quizz Platform. Built with MERN Stack.</p>
-          <div style={{display:"flex",gap:"1.5rem"}}>
+          <div className="footer-bottom-meta" style={{display:"flex",gap:"1.5rem"}}>
             {[["15 Subjects","✓"],["375+ Questions","✓"],["JWT Auth","✓"],["REST API","✓"]].map(([label,icon])=>(
               <span key={label} style={{fontSize:"0.75rem",color:"var(--text4)",display:"flex",alignItems:"center",gap:"0.3rem"}}>
                 <span style={{color:"var(--success)",fontWeight:700}}>{icon}</span>{label}

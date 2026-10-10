@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <>
-    <nav style={{background:"var(--surface)",borderBottom:"1px solid var(--border)",position:"sticky",top:0,zIndex:200,backdropFilter:"blur(12px)"}}>
+    <nav className="site-nav" style={{background:"var(--surface)",borderBottom:"1px solid var(--border)",position:"sticky",top:0,zIndex:200,backdropFilter:"blur(12px)"}}>
       <div style={{maxWidth:1200,margin:"0 auto",padding:"0 1.5rem",height:60,display:"flex",alignItems:"center",gap:"1.5rem"}}>
         
         {/* Logo */}
@@ -38,7 +38,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div style={{display:"flex",alignItems:"center",gap:"0.25rem",flex:1}}>
+        <div className="nav-links" style={{display:"flex",alignItems:"center",gap:"0.25rem",flex:1}}>
           {NAV_LINKS.map(link => {
             const active = pathname === link.to;
             return (
@@ -50,14 +50,14 @@ export default function Navbar() {
         </div>
 
         {/* Right */}
-        <div style={{display:"flex",alignItems:"center",gap:"0.5rem",flexShrink:0}}>
+        <div className="nav-actions" style={{display:"flex",alignItems:"center",gap:"0.5rem",flexShrink:0}}>
           {/* Theme */}
-          <button onClick={toggleTheme} className="btn btn-icon btn-ghost" title={isDark?"Light mode":"Dark mode"} style={{fontSize:16,width:36,height:36}}>
-            {isDark ? "☀️" : "🌙"}
+          <button onClick={toggleTheme} className="btn btn-icon btn-ghost nav-theme-toggle" title={isDark?"Light mode":"Dark mode"} aria-label={isDark?"Switch to light mode":"Switch to dark mode"} style={{fontSize:16,width:36,height:36}}>
+            {isDark ? "🌙" : "☀️"}
           </button>
 
           {user ? (
-            <div ref={dropRef} style={{position:"relative"}}>
+            <div ref={dropRef} className="nav-auth" style={{position:"relative"}}>
               <button onClick={() => setDropOpen(d=>!d)} style={{display:"flex",alignItems:"center",gap:"0.5rem",padding:"0.35rem 0.75rem 0.35rem 0.35rem",borderRadius:99,border:"1px solid var(--border)",background:"var(--surface)",cursor:"pointer",transition:"all 0.15s"}}
                 onMouseEnter={e=>e.currentTarget.style.borderColor="var(--primary)"}
                 onMouseLeave={e=>e.currentTarget.style.borderColor="var(--border)"}
@@ -98,13 +98,35 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <div style={{display:"flex",gap:"0.375rem"}}>
+            <div className="nav-auth" style={{display:"flex",gap:"0.375rem"}}>
               <Link to="/login" className="btn btn-secondary btn-sm">Log in</Link>
               <Link to="/register" className="btn btn-primary btn-sm">Sign up free</Link>
             </div>
           )}
+          <button type="button" className="nav-menu-toggle" aria-label={mobileOpen?"Close navigation menu":"Open navigation menu"} aria-expanded={mobileOpen} onClick={()=>setMobileOpen(open=>!open)}>
+            {mobileOpen ? (
+              <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            ) : (
+              <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            )}
+          </button>
         </div>
       </div>
+      {mobileOpen && (
+        <div className="nav-mobile-menu">
+          {NAV_LINKS.map(link=>(
+            <Link key={link.to} to={link.to} onClick={()=>setMobileOpen(false)} className={pathname===link.to?"nav-mobile-link active":"nav-mobile-link"}>{link.label}</Link>
+          ))}
+          {user ? (
+            <button className="nav-mobile-link nav-mobile-signout" onClick={()=>{logout();setMobileOpen(false);navigate("/login");}}>Sign out</button>
+          ) : (
+            <div className="nav-mobile-auth">
+              <Link to="/login" onClick={()=>setMobileOpen(false)} className="btn btn-secondary">Log in</Link>
+              <Link to="/register" onClick={()=>setMobileOpen(false)} className="btn btn-primary">Sign up free</Link>
+            </div>
+          )}
+        </div>
+      )}
     </nav>
     </>
   );

@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDB = require("./config/db");
 const { errorHandler, notFound } = require("./middleware/errorMiddleware");
 
@@ -26,6 +27,16 @@ app.use("/api/scores", require("./routes/scoreRoutes"));
 app.get("/api/health", (req, res) => {
   res.json({ status: "OK", message: "Quizz API is running 🚀" });
 });
+
+// Serve the React app from the same origin in production.
+if (process.env.NODE_ENV === "production") {
+  const clientBuild = path.join(__dirname, "../client/build");
+  app.use(express.static(clientBuild));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api/")) return next();
+    res.sendFile(path.join(clientBuild, "index.html"));
+  });
+}
 
 // ─── Error Handling ──────────────────────────────────────────
 app.use(notFound);

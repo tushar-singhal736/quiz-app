@@ -4,9 +4,6 @@
  * ║  All subjects · 25 questions each · Engineering + CS     ║
  * ╚══════════════════════════════════════════════════════════╝
  *
- * SUBJECTS:
- *  1. JavaScript        2. Python           3. Java
- *  4. C / C++           5. React.js         6. Node.js & Express
  *  7. MongoDB           8. DSA              9. DBMS
  * 10. OS               11. COA             12. Computer Networks
  * 13. Maths (Engg.)    14. REST API / Web  15. Full Stack Dev
@@ -2801,9 +2798,6 @@ const allQuestions = {
       timeLimit: 30,
     },
   ],
-};
-
-
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // 11. REACT.JS
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

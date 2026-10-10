@@ -1,6 +1,6 @@
 /**
  * QUIZZ v3 — MEGA SEED
- * 20 subjects × 25 questions = 500 total questions
+ * Seeds every configured quiz from the question database.
  */
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");

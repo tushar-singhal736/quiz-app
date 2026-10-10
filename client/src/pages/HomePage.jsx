@@ -22,11 +22,13 @@ const SUBJECTS = [
 ];
 
 const STATS = [
-  {value:"15",     label:"Subjects"},
-  {value:"375+",   label:"Questions"},
-  {value:"3",      label:"Difficulty Levels"},
-  {value:"MERN",   label:"Tech Stack"},
+  {value:"15",     label:"subjects"},
+  {value:"375+",   label:"questions"},
+  {value:"3",      label:"difficulty levels"},
+  {value:"24/7",   label:"practice anytime"},
 ];
+
+const QUICK_START = ["DSA", "DBMS", "JavaScript", "Python"];
 
 const FEATURES = [
   {icon:"⏱️", title:"Timed Questions",        desc:"Per-question countdown with visual progress bar."},
@@ -45,39 +47,47 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* ── Hero ── */}
-      <section style={{background:"var(--surface)",borderBottom:"1px solid var(--border)",padding:"5rem 1.5rem 4rem"}}>
-        <div style={{maxWidth:760,margin:"0 auto",textAlign:"center"}}>
-          <div style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",background:"var(--primary-light)",border:"1px solid var(--primary-border)",borderRadius:99,padding:"0.3rem 0.875rem",marginBottom:"1.75rem"}}>
-            <span style={{width:6,height:6,borderRadius:"50%",background:"var(--primary)",display:"inline-block",animation:"pulse 2s infinite"}}/>
-            <span style={{fontSize:"0.75rem",fontWeight:700,color:"var(--primary)",letterSpacing:"0.04em",textTransform:"uppercase"}}>375+ Questions · 15 Subjects · MERN Stack</span>
+      <section className="home-hero">
+        <div className="home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow"><span/> A sharper way to study computer science</p>
+            <h1>Practice with<br/><span>purpose.</span></h1>
+            <p className="home-intro">Build confidence one question at a time. Pick a subject, take a timed quiz, and see exactly where to focus next.</p>
+            <div className="home-actions">
+              <button className="btn btn-primary btn-lg" onClick={()=>navigate("/quizzes")}>
+                Browse all quizzes
+                <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button className="btn btn-secondary btn-lg" onClick={()=>navigate("/leaderboard")}>View leaderboard</button>
+            </div>
           </div>
 
-          <h1 style={{fontSize:"clamp(2.25rem,6vw,3.75rem)",fontWeight:800,letterSpacing:"-0.04em",lineHeight:1.1,marginBottom:"1.25rem",color:"var(--text)"}}>
-            The Ultimate{" "}
-            <span style={{background:"linear-gradient(135deg,#4f46e5,#7c3aed,#ec4899)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>CS Quiz</span>
-            {" "}Platform
-          </h1>
-
-          <p style={{fontSize:"1.125rem",color:"var(--text3)",maxWidth:560,margin:"0 auto 2.5rem",lineHeight:1.7}}>
-            Master DSA, DBMS, OS, COA, Networks, System Design, JavaScript, Python and more — through timed, interactive quizzes with detailed explanations.
-          </p>
-
-          <div style={{display:"flex",gap:"0.75rem",justifyContent:"center",flexWrap:"wrap"}}>
-            <button className="btn btn-primary btn-lg" onClick={()=>navigate("/quizzes")}>
-              Start Practicing
-              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            {!user && <Link to="/register" className="btn btn-secondary btn-lg">Create Free Account</Link>}
-            <button className="btn btn-ghost btn-lg" onClick={()=>navigate("/leaderboard")}>🏆 Leaderboard</button>
+          <div className="home-quick-start">
+            <div className="quick-start-heading">
+              <div>
+                <p className="quick-start-kicker">QUICK START</p>
+                <h2>Choose a subject</h2>
+              </div>
+              <span className="quick-start-count">15 topics</span>
+            </div>
+            <p className="quick-start-copy">Jump into a focused practice session.</p>
+            <div className="quick-start-grid">
+              {QUICK_START.map(subject=>(
+                <button key={subject} className="quick-start-subject" onClick={()=>navigate(`/quizzes?category=${encodeURIComponent(subject)}`)}>
+                  <span className="quick-start-icon">{categoryIcon(subject)}</span>
+                  <span>{subject}</span>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              ))}
+            </div>
+            <button className="quick-start-all" onClick={()=>navigate("/quizzes")}>Explore all subjects <span>→</span></button>
           </div>
 
-          {/* Social proof */}
-          <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"1.5rem",marginTop:"2.5rem",flexWrap:"wrap"}}>
+          <div className="home-stats" aria-label="Quiz platform statistics">
             {STATS.map(s=>(
-              <div key={s.label} style={{textAlign:"center"}}>
-                <div style={{fontSize:"1.5rem",fontWeight:800,color:"var(--text)",letterSpacing:"-0.03em"}}>{s.value}</div>
-                <div style={{fontSize:"0.75rem",color:"var(--text3)",fontWeight:500,marginTop:1}}>{s.label}</div>
+              <div className="home-stat" key={s.label}>
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
               </div>
             ))}
           </div>
